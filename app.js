@@ -306,3 +306,26 @@ render();
 (function(){var m=DEEPH.match(/^#t=(\d+)\/([^&]+)(?:&m=(\w+))?$/);if(!m||!G[+m[1]])return;var g=+m[1],list=G[g].map(function(t){return {g:g,t:t};}),k=-1;
  list.forEach(function(it,i){if(it.t.t===m[2])k=i;});if(k<0)return;grade=g;render();if(m[3]&&MD[m[3]])setMode(m[3]);launchOne(list,k);})();
 })();
+
+/* Scratch pad under the question (29 Nov 2026): work it out with a finger, Apple Pencil or mouse. Clears on each new question. Nothing is saved. */
+(function(){try{
+var play=document.getElementById("play");if(!play||document.querySelector(".scr"))return;
+var col=play.children[0];if(!col)return;
+var st=document.createElement("style");st.textContent=".scr{margin-top:14px;border:2px dashed #cbd5e1;border-radius:16px;background:#fff;overflow:hidden}.scr-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid #e2e8f0}.scr-h span{color:#64748b;font-size:13px;flex:1;min-width:160px}.scr-h button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font:inherit;font-weight:700;color:#172033;cursor:pointer}.scr-h button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.scr-cv{display:block;width:100%;height:320px;touch-action:none;cursor:crosshair;background-image:linear-gradient(#eef2f7 1px,transparent 1px);background-size:100% 32px}@media print{.scr{display:none!important}}";
+document.head.appendChild(st);
+var w=document.createElement("div");w.className="scr";
+w.innerHTML='<div class="scr-h"><b>✏️ Scratch pad</b><span>Work it out here with your finger, a pen or a mouse.</span><button type="button" data-t="pen" class="on">Pen</button><button type="button" data-t="erase">Eraser</button><button type="button" data-t="clear">Clear</button></div><canvas class="scr-cv" aria-label="Scratch pad for working out"></canvas>';
+col.appendChild(w);
+var cv=w.querySelector("canvas"),cx=cv.getContext("2d"),dr=false,lx=0,ly=0,tool="pen";
+function fit(){var r=cv.getBoundingClientRect(),dp=window.devicePixelRatio||1,W=Math.round(r.width*dp),H=Math.round(r.height*dp);if(!W||(cv.width===W&&cv.height===H))return;var keep=null;try{if(cv.width&&cv.height)keep=cx.getImageData(0,0,cv.width,cv.height);}catch(e){}cv.width=W;cv.height=H;cx.setTransform(dp,0,0,dp,0,0);if(keep)cx.putImageData(keep,0,0);}
+function clear(){cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.restore();}
+function pos(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+cv.addEventListener("pointerdown",function(e){fit();dr=true;try{cv.setPointerCapture(e.pointerId);}catch(x){}var p=pos(e);lx=p[0];ly=p[1];e.preventDefault();});
+cv.addEventListener("pointermove",function(e){if(!dr)return;var p=pos(e);cx.lineCap="round";cx.lineJoin="round";
+ if(tool==="erase"){cx.globalCompositeOperation="destination-out";cx.lineWidth=26;}else{cx.globalCompositeOperation="source-over";cx.strokeStyle="#1d4ed8";cx.lineWidth=e.pointerType==="pen"?Math.max(1.6,(e.pressure||0.5)*4.5):3;}
+ cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(p[0],p[1]);cx.stroke();lx=p[0];ly=p[1];e.preventDefault();});
+["pointerup","pointercancel"].forEach(function(t){cv.addEventListener(t,function(){dr=false;});});
+w.querySelector(".scr-h").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=b.dataset.t;if(t==="clear"){clear();return;}tool=t;[].forEach.call(w.querySelectorAll("[data-t=pen],[data-t=erase]"),function(x){x.classList.toggle("on",x===b);});});
+window.addEventListener("resize",fit);
+var qn=document.getElementById("qn"),last="";if(qn&&window.MutationObserver)new MutationObserver(function(){var t=qn.textContent;if(t!==last){last=t;clear();}}).observe(qn,{childList:true,characterData:true,subtree:true});
+}catch(e){}})();
