@@ -48,7 +48,7 @@ var n=navigator,alone=(window.matchMedia&&window.matchMedia("(display-mode: stan
 if(!alone&&!/[?&]appview=1/.test(location.search))return;
 var d=document,R=d.documentElement;R.classList.add("fns-app");
 var st=d.createElement("style");st.id="fnsFocusCss";
-st.textContent="html.fns-focus .sn-strip,html.fns-focus header.hd,html.fns-focus footer.ft,html.fns-focus .ft,html.fns-focus #note,html.fns-focus .trust,html.fns-focus #newLessons,html.fns-focus .mbar,html.fns-focus .gswitch,html.fns-focus .cnote,html.fns-focus .lessons-link,html.fns-focus #more,html.fns-focus .fns-app,html.fns-focus .ls-jump{display:none!important}"
+st.textContent="html.fns-focus .sn-strip,html.fns-focus header.hd,html.fns-focus footer,html.fns-focus .sn-ff,html.fns-focus .ft,html.fns-focus #note,html.fns-focus .trust,html.fns-focus #newLessons,html.fns-focus .mbar,html.fns-focus .gswitch,html.fns-focus .cnote,html.fns-focus .lessons-link,html.fns-focus #more,html.fns-focus .fns-app,html.fns-focus .ls-jump{display:none!important}"
 +"html.fns-focus body{padding-top:env(safe-area-inset-top)}html.fns-focus main{margin-top:8px}"
 +".fns-back{position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:99991;border:0;border-radius:999px;background:#172033;color:#fff;font:700 15px/1 system-ui,sans-serif;padding:11px 16px;min-height:44px;box-shadow:0 4px 14px rgba(23,32,51,.25);cursor:pointer}"
 +"html.fns-focus.fns-lessonpage main{padding-top:52px}@media print{.fns-back{display:none!important}}";
