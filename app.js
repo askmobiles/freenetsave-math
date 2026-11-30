@@ -128,6 +128,7 @@ function openLearn(){
 }
 function setHelp(on){
   var ok=!ch.on&&cur&&cur.it&&lessonOf(cur.it).length>0;
+  var sa=document.getElementById("showAns");if(sa)sa.style.display=(!ch.on&&cur&&!locked)?"":"none";
   $("help").style.display=ok?"":"none";
   on=on&&ok;$("help").setAttribute("aria-expanded",String(on));$("helpbox").style.display=on?"block":"none";
   if(on)fillSteps($("helpbox"),cur.it);
@@ -286,6 +287,9 @@ $("modes").addEventListener("click",function(e){var b=e.target.closest("button")
 $("plen").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;N=+b.dataset.n;[].forEach.call($("plen").querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",String(x===b));});});
 if($("plev")){[].forEach.call($("plev").querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",String(x.dataset.l===LV));});$("plev").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;LV=b.dataset.l;try{localStorage.setItem("fnsLevel",LV);}catch(er){}[].forEach.call($("plev").querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",String(x===b));});});}
 $("help").onclick=function(){setHelp($("help").getAttribute("aria-expanded")!=="true");};
+/* Show steps and answer (29 Nov 2026): reveals the worked steps; the question counts as not right. */
+(function(){var hb=$("help");if(!hb||$("showAns"))return;var sb=document.createElement("button");sb.type="button";sb.id="showAns";sb.className=hb.className;sb.style.marginLeft="8px";sb.textContent="Show steps and answer";hb.parentNode.insertBefore(sb,hb.nextSibling);
+sb.onclick=function(){if(!cur||locked||ch.on)return;results[idx]=false;missed.push({q:cur,yours:"(answer shown)"});locked=true;ad.ok=false;ad.base=cur.it;ad.level=0;var s0=SND;SND=false;feedback(false,"The answer is "+ansText(cur)+".",cur.h?"Steps: "+cur.h:"");SND=s0;$("go").textContent=idx===N-1?"See score":"Next";dots();sb.style.display="none";};})();
 $("lback").onclick=toTopics;$("lmore").onclick=examples;$("lprac").onclick=function(){startPractice();};$("lsheet").onclick=function(){openSheet();};
 $("nextT").onclick=function(){launchOne(sel.list,sel.pos+1);};
 
