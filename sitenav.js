@@ -41,3 +41,23 @@ document.head.appendChild(s2);
 
 /* Google tag */
 (function(){if(window.__fnsGT)return;window.__fnsGT=1;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id=GTM-52VBTBX4";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());})();
+
+/* App focus mode (29 Nov 2026): when opened as an installed app (iPad/phone home screen), lessons and practice show only the work: no site strip, menu, footer or extra boxes. */
+(function(){try{
+var n=navigator,alone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||n.standalone===true;
+if(!alone&&!/[?&]appview=1/.test(location.search))return;
+var d=document,R=d.documentElement;R.classList.add("fns-app");
+var st=d.createElement("style");st.id="fnsFocusCss";
+st.textContent="html.fns-focus .sn-strip,html.fns-focus header.hd,html.fns-focus footer.ft,html.fns-focus .ft,html.fns-focus #note,html.fns-focus .trust,html.fns-focus #newLessons,html.fns-focus .mbar,html.fns-focus .gswitch,html.fns-focus .cnote,html.fns-focus .lessons-link,html.fns-focus #more,html.fns-focus .fns-app,html.fns-focus .ls-jump{display:none!important}"
++"html.fns-focus body{padding-top:env(safe-area-inset-top)}html.fns-focus main{margin-top:8px}"
++".fns-back{position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:99991;border:0;border-radius:999px;background:#172033;color:#fff;font:700 15px/1 system-ui,sans-serif;padding:11px 16px;min-height:44px;box-shadow:0 4px 14px rgba(23,32,51,.25);cursor:pointer}"
++"html.fns-focus.fns-lessonpage main{padding-top:52px}@media print{.fns-back{display:none!important}}";
+d.head.appendChild(st);
+var lesson=!!window.LESSON||/\/grade-\d+\/[^\/]+\/[^\/]+\/?$/.test(location.pathname);
+function back(){var b=d.createElement("button");b.type="button";b.className="fns-back";b.textContent="← Back";b.setAttribute("aria-label","Go back");
+ b.onclick=function(){if(history.length>1)history.back();else location.href="/";};d.body.appendChild(b);}
+function sync(){var on=lesson||(d.body&&d.body.classList.contains("inside"));R.classList.toggle("fns-focus",!!on);}
+function start(){if(lesson){R.classList.add("fns-lessonpage");back();}sync();
+ try{new MutationObserver(sync).observe(d.body,{attributes:true,attributeFilter:["class"]});}catch(e){setInterval(sync,500);}}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",start);else start();
+}catch(e){}})();
