@@ -533,5 +533,8 @@ window.FNS_LESSONS={
 "12|How old is the sample?":["Write the amount left as a power of 1/2.","The exponent is the number of half-lives.","Multiply by the length of one half-life."],
 "12|The bouncing ball":["The first drop happens once. Every rebound height is travelled twice.","The rebound heights form an infinite geometric series.","Use S = a ÷ (1 − r), then add the pieces."],
 "12|Same slope as the secant":["The secant slope is the average rate of change.","The tangent slope is the derivative.","Set them equal and solve for x."],
-"12|Make it a factor":["If x − k is a factor, then f(k) = 0.","Put k into the polynomial.","Solve for the unknown."]
+"12|Make it a factor":["If x − k is a factor, then f(k) = 0.","Put k into the polynomial.","Solve for the unknown."],
+"12|Trig equations with identities":["Call the bracket u (for example u = 3x − π/4).", "Change tan, cot, sec and csc into sin and cos, then simplify until one ratio is left.", "Solve for u with special triangles and CAST. Add 2πn for sin or cos, πn for tan.", "Undo the bracket: add or subtract the number, then divide everything (even the 2πn) by the number in front of x.", "Throw out answers that make a bottom 0 or a ratio undefined."],
+"12|Quadratic trig equations":["Get one ratio: use sin²x = 1 − cos²x, or cos 2x = 1 − 2sin²x (with sin x) or 2cos²x − 1 (with cos x).", "Move everything to one side so it equals 0.", "Factor like a quadratic (pretend sin x is a letter).", "Solve each factor. sin x or cos x bigger than 1 or less than −1 has no answers.", "List every answer in the interval."],
+"12|Trig equations: test level":["Double angle? Use sin 2x = 2 sin x cos x or a cos 2x identity.", "Factor. Never divide by sin x or cos x, you lose answers.", "In a fraction, reject any answer that makes the bottom 0.", "Find the answers for one turn, then add or subtract 2π to get every answer in the interval.", "Check the ends: is the ≤ sign including them?"]
 };

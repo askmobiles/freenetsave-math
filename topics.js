@@ -615,6 +615,97 @@ T(C,"Growth and decay","Half-life and doubling",function(){if(R(0,1)){var m=pick
 T(C,"Composition of functions","f(g(x))",function(){var a=nz(-4,4),b=R(-6,6),c=R(-3,3),x=R(-4,4),w=R(0,1);var g=x*x+c,f=a*g+b;if(w)return Q("f(x) = "+poly([[a,"x"],[b,""]])+" and g(x) = "+poly([[1,"x²"],[c,""]])+sm("What is f(g("+n(x)+"))?"),f,"First g("+n(x)+") = "+p(x)+"² "+pm(c)+" = "+n(g)+". Then f("+n(g)+") = "+a+"("+n(g)+") "+pm(b)+" = "+n(f)+".");var h=a*x+b,v=h*h+c;return Q("f(x) = "+poly([[a,"x"],[b,""]])+" and g(x) = "+poly([[1,"x²"],[c,""]])+sm("What is g(f("+n(x)+"))?"),v,"First f("+n(x)+") = "+n(h)+". Then g("+n(h)+") = "+p(h)+"² "+pm(c)+" = "+n(v)+".");});
 T(C,"Instantaneous rate of change","Slope of the tangent at a point",function(){var a=nz(-4,4),b=R(-6,6),x=R(-4,4);return Q("f(x) = "+poly([[a,"x²"],[b,"x"]])+sm("What is the instantaneous rate of change at x = "+n(x)+"?"),2*a*x+b,"Use secants with h getting smaller: [f("+n(x)+" + h) "+M+" f("+n(x)+")] "+D+" h = "+n(2*a*x+b)+" + "+a+"h, which gets close to "+n(2*a*x+b)+".");});
 })();
+(function(){
+/* Harder trig equations (MHF4U test level), added 1 Dec 2026 */
+var A="Advanced Functions (MHF4U)",PI="π",EPS=1e-9;
+function fq(v){for(var d=1;d<=720;d++){var k=Math.round(v*d);if(Math.abs(k/d-v)<1e-9)return [k,d];}return [Math.round(v*1000),1000];}
+function fs(v){var f=fq(v);return fr(f[0],f[1]);}
+function pl(v){if(Math.abs(v)<EPS)return "0";var f=fq(v),a=Math.abs(f[0]),s=f[0]<0?M:"";return s+(a===1?"":a)+PI+(f[1]===1?"":"/"+f[1]);}
+var SIN={"0":[0,1],"1/2":[1/6,5/6],"√2/2":[1/4,3/4],"√3/2":[1/3,2/3],"1":[1/2],"−1/2":[7/6,11/6],"−√2/2":[5/4,7/4],"−√3/2":[4/3,5/3],"−1":[3/2]};
+var COS={"0":[1/2,3/2],"1/2":[1/3,5/3],"√2/2":[1/4,7/4],"√3/2":[1/6,11/6],"1":[0],"−1/2":[2/3,4/3],"−√2/2":[3/4,5/4],"−√3/2":[5/6,7/6],"−1":[1]};
+var TAN={"0":[0],"1":[1/4],"√3":[1/3],"√3/3":[1/6],"−1":[3/4],"−√3":[2/3],"−√3/3":[5/6]};
+var TB={sin:SIN,cos:COS,tan:TAN};
+function base(f,v){return TB[f][v].slice();}
+/* all x in [lo,hi] (in units of π) with x = a + P m */
+function inI(fam,P,lo,hi){var out=[];fam.forEach(function(a){for(var m=-20;m<=20;m++){var x=a+P*m;if(x>lo-EPS&&x<hi+EPS)out.push(x);}});out.sort(function(a,b){return a-b;});var u=[];out.forEach(function(x){if(!u.length||Math.abs(u[u.length-1]-x)>EPS)u.push(x);});return u;}
+function list(xs){return xs.map(pl).join(", ");}
+function uText(k,c){return k+"x"+(c===0?"":(c>0?" + ":" "+M+" ")+pl(Math.abs(c)));}
+var ASK=" Give the number in front of π as a fraction (for π/6 type 1/6).";
+
+/* ---------- Level 1: simplify with an identity, angle in a bracket, all solutions ---------- */
+T(A,"Trig equations with identities","Simplify first, then find every solution",function(){
+  var k=R(2,5),c=pick([0,1/6,1/4,1/3,-1/6,-1/4,-1/3]),U=uText(k,c),form=R(0,3),f,v,eq,simp,show;
+  if(form===0){f="cos";v=pick(["1/2","√2/2","√3/2","−1/2","−√2/2","−√3/2"]);eq="csc("+U+") / [cot("+U+") + tan("+U+")] = "+v;
+    simp="csc u ÷ (cot u + tan u) = (1/sin u) ÷ (cos u/sin u + sin u/cos u) = (1/sin u) ÷ (1/(sin u cos u)) = cos u. So cos u = "+v;}
+  else if(form===1){f="sin";v=pick(["0","1/2","√2/2","√3/2","−1/2","−√2/2","−√3/2"]);eq="cos("+U+")[tan("+U+") "+M+" sec("+U+")] + 1 = "+v;
+    simp="cos u (tan u − sec u) + 1 = sin u − 1 + 1 = sin u. So sin u = "+v;}
+  else if(form===2){f="cos";var sp=pick([["2","1/2"],["√2","√2/2"],["2√3/3","√3/2"],[M+"2","−1/2"],[M+"√2","−√2/2"],[M+"2√3/3","−√3/2"]]);v=sp[1];eq="sin("+U+")[cot("+U+") + tan("+U+")] = "+sp[0];
+    simp="sin u (cos u/sin u + sin u/cos u) = sin u × 1/(sin u cos u) = 1/cos u = sec u. sec u = "+sp[0]+", so cos u = "+v;}
+  else{f="tan";var tp=pick([["1","1"],["√3","√3/3"],["√3/3","√3"],[M+"1","−1"],[M+"√3","−√3/3"],[M+"√3/3","−√3"]]);v=tp[1];eq="[cos("+U+") + cot("+U+")] / [1 + sin("+U+")] = "+tp[0];
+    simp="cos u + cos u/sin u = cos u(sin u + 1)/sin u. Divide by (1 + sin u): cot u. cot u = "+tp[0]+", so tan u = "+v;}
+  var P=f==="tan"?1:2,al=base(f,v),fam=al.map(function(a){return (a-c)/k;});
+  /* move each family to its smallest non-negative member */
+  fam=fam.map(function(x){var p=P/k;while(x<-EPS)x+=p;while(x-p>-EPS)x-=p;return x;});
+  var gen=fam.map(function(x){return pl(x)+" + ("+pl(P/k)+")n";}).join(" and ");
+  var pos=inI(fam,P/k,EPS,2+EPS).filter(function(x){return x>EPS;}),all=inI(fam,P/k,0,2-EPS);
+  var h="Let u = "+U+". 1) "+simp+". 2) u = "+al.map(pl).join(" or ")+", plus "+(P===2?"2πn":"πn")+". 3) Solve "+U+" = each: "+(c===0?"":(c>0?"subtract ":"add ")+pl(Math.abs(c))+", then ")+"divide by "+k+". 4) x = "+gen+", n ∈ Z.";
+  var t=R(0,2);
+  if(t===0)return Q("Solve: "+eq+sm("What is the smallest positive solution?"+ASK),pos[0],h+" Smallest positive: "+pl(pos[0])+".",fs(pos[0]),true);
+  if(t===1)return Q("Solve: "+eq+sm("The solutions repeat every (?)π. What number goes in front of πn? Type a fraction."),P/k,h+" The answers repeat every "+pl(P/k)+".",fs(P/k),true);
+  return Q("Solve: "+eq+sm("How many solutions are there for 0 ≤ x &lt; 2π?"),all.length,h+" In 0 ≤ x < 2π: "+list(all)+", so "+all.length+" solutions.");
+});
+
+/* quadratic builder: roots from {−1,−1/2,0,1/2,1} */
+var RT={"1":[1,-1],"−1":[1,1],"1/2":[2,-1],"−1/2":[2,1],"0":[1,0]};
+function quad(r1,r2){var a=RT[r1],b=RT[r2];return [a[0]*b[0],a[0]*b[1]+a[1]*b[0],a[1]*b[1]];}
+function fac(r,f){var a=RT[r];return a[1]===0?f:"("+(a[0]===1?"":a[0])+f+" "+pm(a[1])+")";}
+function ask(sol,lo,hiTxt,h,iv){var t=R(0,2);
+  if(t===0)return [sm("How many solutions are there for "+iv+"?"),sol.length,h,null];
+  if(t===1){var s=sol.reduce(function(a,b){return a+b;},0);return [sm("What is the sum of all the solutions for "+iv+"?"+ASK),s,h+" Sum = "+pl(s)+".",fs(s)];}
+  var L=sol[sol.length-1];return [sm("What is the largest solution for "+iv+"?"+ASK),L,h+" Largest = "+pl(L)+".",fs(L)];}
+
+/* ---------- Level 2: quadratic trig equations, often hidden behind cos 2x or sin² + cos² = 1 ---------- */
+T(A,"Quadratic trig equations","Factor, then solve each part",function(){
+  var f=pick(["sin","cos"]),rs=shuffle(["1","−1","1/2","−1/2","0"]).slice(0,2),q=quad(rs[0],rs[1]),a=q[0],b=q[1],c=q[2],eq,step;
+  var F=f+" x",F2=f+"²x";
+  var d=R(0,2);
+  if(d===1&&f==="cos"){eq=poly([[a,"sin²x"]])+" "+(b===0?"":pm(-b)+" cos x ")+"= "+n(a+c);step="Use sin²x = 1 − cos²x: "+a+"(1 − cos²x) "+(b===0?"":pm(-b)+" cos x ")+"= "+n(a+c)+" becomes "+poly([[a,"cos²x"],[b,"cos x"],[c,""]])+" = 0. ";}
+  else if(d===1&&f==="sin"){eq=poly([[a,"cos²x"]])+" "+(b===0?"":pm(-b)+" sin x ")+"= "+n(a+c);step="Use cos²x = 1 − sin²x: "+a+"(1 − sin²x) "+(b===0?"":pm(-b)+" sin x ")+"= "+n(a+c)+" becomes "+poly([[a,"sin²x"],[b,"sin x"],[c,""]])+" = 0. ";}
+  else if(d===2&&a%2===0&&f==="sin"){eq=poly([[a/2,"cos 2x"],[-b,"sin x"]])+" = "+n(a/2+c);step="Use cos 2x = 1 − 2sin²x and move everything to one side: "+poly([[a,"sin²x"],[b,"sin x"],[c,""]])+" = 0. ";}
+  else if(d===2&&a%2===0&&f==="cos"){eq=poly([[a/2,"cos 2x"],[b,"cos x"]])+" = "+n(-(a/2+c));step="Use cos 2x = 2cos²x − 1 and move everything to one side: "+poly([[a,"cos²x"],[b,"cos x"],[c,""]])+" = 0. ";}
+  else{eq=poly([[a,F2],[b,F],[c,""]])+" = 0";step="";}
+  var sol=[],parts=[];rs.forEach(function(r){var al=base(f,r);parts.push(f+" x = "+r+" → "+list(al));sol=sol.concat(al);});
+  sol=inI(sol,2,0,2-EPS);
+  var h=step+"Factor: "+fac(rs[0],F)+fac(rs[1],F)+" = 0. "+parts.join("; ")+". All solutions: "+list(sol)+".";
+  var r=ask(sol,0,"",h,"0 ≤ x &lt; 2π");
+  return Q("Solve: "+eq+r[0],r[1],r[2],r[3],r[3]!=null);
+});
+
+/* ---------- Level 3: test level: double angles, rejected answers, other intervals ---------- */
+var IV=[["0 ≤ x ≤ 2π",0,2],["−π ≤ x ≤ π",-1,1],["0 ≤ x ≤ π",0,1],["−π/2 ≤ x ≤ 3π/2",-0.5,1.5],["0 ≤ x ≤ 4π",0,4]];
+T(A,"Trig equations: test level","Double angles, rejected answers and other intervals",function L3(){
+  var iv=pick(IV),t=R(0,2),eq,h,fam=[];
+  if(t===0){var g=pick(["sin","cos"]),cv=pick([["1","1/2"],["−1","−1/2"],["√2","√2/2"],["−√2","−√2/2"],["√3","√3/2"],["−√3","−√3/2"]]);
+    var cs=cv[0]==="1"?"":(cv[0]==="−1"?M:cv[0]+" ");
+    if(g==="sin"){eq="sin 2x = "+cs+"sin x";fam=SIN["0"].concat(base("cos",cv[1]));
+      h="Use sin 2x = 2 sin x cos x: 2 sin x cos x − "+(cs||"")+"sin x = 0 → sin x(2 cos x − "+cv[0]+") = 0. Do NOT divide by sin x, you would lose answers. sin x = 0 → 0, π. cos x = "+cv[1]+" → "+list(base("cos",cv[1]))+".";}
+    else{eq="sin 2x = "+cs+"cos x";fam=COS["0"].concat(base("sin",cv[1]));
+      h="Use sin 2x = 2 sin x cos x: cos x(2 sin x − "+cv[0]+") = 0. cos x = 0 → π/2, 3π/2. sin x = "+cv[1]+" → "+list(base("sin",cv[1]))+".";}}
+  else if(t===1){var f=pick(["sin","cos"]),rs=shuffle(["1","−1","1/2","−1/2"]).slice(0,2),q=quad(rs[0],rs[1]),bad=rs[1];
+    eq="["+poly([[q[0],f+"²x"],[q[1],f+" x"],[q[2],""]])+"] / "+fac(bad,f+" x")+" = 0";fam=base(f,rs[0]);
+    h="Factor the top: "+fac(rs[0],f+" x")+fac(bad,f+" x")+". The bottom cannot be 0, so "+f+" x = "+bad+" is REJECTED. Only "+f+" x = "+rs[0]+" → "+list(base(f,rs[0]))+" (plus 2πn).";}
+  else{var k=pick([0,1,2]);
+    if(k===0){eq="cos 2x = cos x";fam=COS["1"].concat(COS["−1/2"]);h="cos 2x = 2cos²x − 1, so 2cos²x − cos x − 1 = 0 → (2cos x + 1)(cos x − 1) = 0. cos x = 1 → 0. cos x = −1/2 → 2π/3, 4π/3.";}
+    else if(k===1){eq="cos 2x = sin x";fam=SIN["1/2"].concat(SIN["−1"]);h="cos 2x = 1 − 2sin²x, so 2sin²x + sin x − 1 = 0 → (2sin x − 1)(sin x + 1) = 0. sin x = 1/2 → π/6, 5π/6. sin x = −1 → 3π/2.";}
+    else{eq="cos 2x + cos x + 1 = 0";fam=COS["0"].concat(COS["−1/2"]);h="cos 2x = 2cos²x − 1, so 2cos²x + cos x = 0 → cos x(2cos x + 1) = 0. cos x = 0 → π/2, 3π/2. cos x = −1/2 → 2π/3, 4π/3.";}}
+  var sol=inI(fam,2,iv[1],iv[2]);
+  if(!sol.length)return L3();
+  h+=" Now list every answer in "+iv[0].replace("&lt;","<")+" (add or subtract 2π): "+list(sol)+".";
+  var r=ask(sol,0,"",h,iv[0]);
+  return Q("Solve: "+eq+r[0],r[1],r[2],r[3],r[3]!=null);
+});
+})();
+
 (function(){var O=["Number sense","Fractions & decimals","Percentages","Ratios, rates & proportions","Exponents & roots","Algebraic expressions","Equations & inequalities","Patterns & linear relationships","Geometry & angles","Measurement","Data & probability","Financial literacy"],O4=["Number sense","Adding & subtracting","Multiplying & dividing","Fractions & decimals","Patterns & equations","Geometry & angles","Measurement","Data & probability","Financial literacy"],O10=["Exponents & roots","Algebraic expressions","Equations & inequalities","Patterns & linear relationships","Quadratics","Geometry & angles","Trigonometry","Measurement","Data & probability","Financial literacy"];function S(g,o){G[g]=G[g].map(function(t,i){return [t,i];}).sort(function(a,b){return (o.indexOf(a[0].c)-o.indexOf(b[0].c))||(a[1]-b[1]);}).map(function(z){return z[0];});}[5,6,7,8,9].forEach(function(g){S(g,O);});S(1,O4);S(2,O4);S(3,O4);S(12,["Advanced Functions (MHF4U)","Functions","Series & logs","Trigonometry","Calculus","Vectors & matrices","Counting & chance","Challenge problems"]);S(4,O4);S(10,O10);S(11,["Exponents & logs","Algebraic expressions","Functions","Transformations","Sequences","Trigonometry","Financial literacy","Challenge problems"]);})();
 return {G:G,n:n,pick:pick,R:R};
 })();
