@@ -1017,6 +1017,38 @@ W(9,2,function(){var d=pick([3,4,5,6,8]),a=R(1,d-1),b=R(1,d-1),t=-a+b;return Q(N
  function(){var P=pick([[4,6],[6,8],[6,9],[8,12],[10,4],[12,9]]),d1=P[0],d2=P[1],a=-cp(d1)-d1*R(0,1),b=-cp(d2);var L=d1*d2/gcd(d1,d2),A=a*L/d1,B=b*L/d2,t=A-B;return Q(NF(a,d1)+" "+M+" ("+NF(b,d2)+")"+sm("Answer as a fraction or a whole number"),t/L,"Subtracting a negative means adding: "+NF(a,d1)+" + "+(-b)+"/"+d2+". Lowest common denominator "+L+": "+NF(A,L)+" + "+(-B)+"/"+L+" = "+NF(t,L)+". Simplified: "+fr(t,L).replace("-",M)+".");});
 W(9,3,function(){var b=pick([2,3,4,5]),a=R(1,b-1),c=1,d=pick([2,3]);return Q(a+"/"+b+" "+X+" "+c+"/"+d+sm("Answer as a fraction"),a/(b*d),"Tops: "+a+". Bottoms: "+(b*d)+". That is "+fr(a,b*d)+".");},
  function(){var b=R(5,12),d=R(5,12),a=cp(b),c=cp(d),neg=R(0,1)===1,n=(neg?-1:1)*a*c;return Q((neg?M:"")+a+"/"+b+" "+X+" "+c+"/"+d+sm("Answer as a fraction in simplest form"),n/(b*d),"Tops: "+(neg?M:"")+(a*c)+". Bottoms: "+(b*d)+". Simplified: "+fr(n,b*d).replace("-",M)+".");});
+/* Grade 3 */
+W(3,18,function(){var d=2,k=R(1,6);return Q("1/2 of "+(2*k),k,"Half of "+(2*k)+" is "+k+".");},
+ function(){var d=pick([4,5,6,8,10]),k=R(5,12);return Q("1/"+d+" of "+(d*k),k,(d*k)+" "+D+" "+d+" = "+k+".");});
+W(3,19,function(){var a=1,k=2,d=pick([2,3,4]);return Q(a+"/"+d+" = ?/"+(d*k),a*k,"Multiply top and bottom by 2: "+(a*k)+"/"+(d*k)+".");},
+ function(){var d=pick([3,4,5,6,8]),a=R(1,d-1),k=R(3,6);return Q(a+"/"+d+" = ?/"+(d*k),a*k,"Multiply top and bottom by "+k+": "+(a*k)+"/"+(d*k)+".");});
+/* Grade 4 */
+W(4,17,function(){var d=pick([3,4,5]),a=1,b=1;return Q(a+"/"+d+" + "+b+"/"+d,(a+b)/d,"Add the tops, keep the bottom: "+(a+b)+"/"+d+".",fr(a+b,d));},
+ function(){var d=pick([8,10,12]),a=R(3,d-1),b=R(2,d-1),t=a+b;return Q(a+"/"+d+" + "+b+"/"+d+sm(t>d?"Answer as a fraction, like 13/10":""),t/d,"Add the tops, keep the bottom: "+t+"/"+d+(fr(t,d)!==t+"/"+d?" = "+fr(t,d):"")+".",fr(t,d));});
+W(4,18,function(){var d=pick([2,4,5,10]),k=R(2,6);return Q("1/"+d+" of "+(d*k),k,(d*k)+" "+D+" "+d+" = "+k+".");},
+ function(){var d=pick([6,8,9,12]),nn=cp(d),k=R(4,12);return Q(nn+"/"+d+" of "+(d*k),nn*k,(d*k)+" "+D+" "+d+" = "+k+", then "+k+" "+X+" "+nn+" = "+(nn*k)+".");});
+W(4,20,function(){var d=2,m=pick([2,3,4]);return Q("1/2 = ?/"+(2*m)+sm("What is the missing top number?"),m,"The bottom was multiplied by "+m+", so the top is 1 "+X+" "+m+" = "+m+".");},
+ function(){var d=pick([3,4,5,6,8]),k=cp(d),m=R(3,9),wh=R(0,1);if(wh)return Q(k+"/"+d+" = ?/"+(d*m)+sm("What is the missing top number?"),k*m,"Multiply the top by "+m+": "+(k*m)+".");return Q((k*m)+"/? = "+k+"/"+d+sm("What is the missing bottom number?"),d*m,"The top was multiplied by "+m+", so the bottom is "+d+" "+X+" "+m+" = "+(d*m)+".");});
+W(4,22,function(){var a=R(1,4),b=R(1,4);return Q((a/10)+" + "+(b/10),dec((a+b)/10,1),a+" tenths + "+b+" tenths = "+(a+b)+" tenths = "+dec((a+b)/10,1)+".");},
+ function(){var a=R(11,49),b=R(5,9);return Q((a/10)+" + "+(b/10),dec((a+b)/10,1),a+" tenths + "+b+" tenths = "+(a+b)+" tenths = "+dec((a+b)/10,1)+".");});
+/* Grade 5 */
+W(5,8,function(){var a=R(1,9),b=R(1,9);return Q((a/10)+" + "+(b/10),dec((a+b)/10,1),"Add the tenths: "+dec((a+b)/10,1)+".");},
+ function(){var a=R(1001,9999),b=R(11,999);return Q((a/100)+" + "+(b/1000),dec(a/100+b/1000,3),"Line up the decimal points (add a zero if needed): "+dec(a/100+b/1000,3)+".");});
+W(5,9,function(){var a=R(5,9),b=R(1,a-1);return Q((a/10)+" "+M+" "+(b/10),dec((a-b)/10,1),"Take away the tenths: "+dec((a-b)/10,1)+".");},
+ function(){var a=R(10,99),b=R(101,999)/100;if(b>=a)b=b/10;return Q(a+" "+M+" "+b,dec(a-b,2),"Write "+a+" as "+a+".00, line up the decimal points and subtract: "+dec(a-b,2)+".");});
+W(5,11,function(){var a=R(1,9),b=R(2,5);return Q((a/10)+" "+X+" "+b,dec(a*b/10,1),a+" "+X+" "+b+" = "+(a*b)+", then one decimal place: "+dec(a*b/10,1)+".");},
+ function(){var a=R(101,999),b=R(6,12);return Q((a/100)+" "+X+" "+b,dec(a*b/100,2),a+" "+X+" "+b+" = "+(a*b)+", then two decimal places: "+dec(a*b/100,2)+".");});
+W(5,13,function(){var d=pick([2,4,10]),k=R(2,6);return Q("1/"+d+" of "+(d*k),k,(d*k)+" "+D+" "+d+" = "+k+".");},
+ function(){var d=pick([6,8,9,12]),nn=cp(d),k=R(6,15);return Q(nn+"/"+d+" of "+(d*k),nn*k,(d*k)+" "+D+" "+d+" = "+k+", then "+k+" "+X+" "+nn+" = "+(nn*k)+".");});
+W(5,14,addF5(false,true),addF5(false,false));
+W(5,18,addF5(true,true),addF5(true,false));
+function addF5(sub,ez){return function(){var b,d,a,c;if(ez){b=pick([2,3,4]);d=b*2;}else{var P=pick([[4,6],[6,8],[3,4],[5,6],[4,10],[6,9]]);b=P[0];d=P[1];}
+ do{a=cp(b);c=cp(d);}while(sub&&a*d<=c*b);var L=b*d/gcd(b,d),A=a*L/b,C=c*L/d,n=sub?A-C:A+C,s=fr(n,L);
+ return Q(a+"/"+b+" "+(sub?M:"+")+" "+c+"/"+d,n/L,"Use the same bottom number "+L+": "+A+"/"+L+" "+(sub?M:"+")+" "+C+"/"+L+" = "+n+"/"+L+(s!==n+"/"+L?" = "+s:"")+".",s);};}
+W(5,15,function(){var m=pick([[1,2],[1,3],[1,4],[3,4]]),g=2;return Q("Write "+(m[0]*g)+"/"+(m[1]*g)+" in simplest form",m[0]/m[1],"Divide top and bottom by 2: "+m[0]+"/"+m[1]+".",m[0]+"/"+m[1],true);},
+ function(){var m=coprime(2,12),a=Math.min(m[0],m[1]),b=Math.max(m[0],m[1]),g=R(4,9);return Q("Write "+(a*g)+"/"+(b*g)+" in simplest form",a/b,"Divide top and bottom by "+g+": "+a+"/"+b+".",a+"/"+b,true);});
+W(5,16,function(){var w=1,d=pick([2,3,4]),a=1;return Q(w+" "+a+"/"+d+" = ?/"+d,w*d+a,w+" "+X+" "+d+" = "+(w*d)+", plus "+a+" = "+(w*d+a)+".");},
+ function(){var w=R(5,12),d=R(6,12),a=cp(d);return Q(w+" "+a+"/"+d+" = ?/"+d,w*d+a,w+" "+X+" "+d+" = "+(w*d)+", plus "+a+" = "+(w*d+a)+".");});
 WF(9,2);WF(9,3);
 })();
 
