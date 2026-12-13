@@ -3,7 +3,7 @@
 "use strict";
 var F=window.FNS_MATH,G=F.G,M="−";
 var $=function(id){return document.getElementById(id);};
-var keep=false,grade=1,chosen={},opt={n:20,l:"medium",m:"test",tm:0},seed=0,qs=[],ans=[],done=false,timer=null,left=0;
+var keep=false,grade=1,chosen={},opt={n:20,l:"medium",m:"test",tm:0,mc:0},seed=0,qs=[],ans=[],done=false,timer=null,left=0;
 var LVN={easy:"Easy",medium:"Medium",hard:"Hard",mixed:"Mixed"};
 
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -17,12 +17,22 @@ function parse(t){t=String(t).replace(/−/g,"-").replace(/[\s,]/g,"");if(t===""
 function clean(t){return String(t).replace(/−/g,"-").replace(/\s/g,"");}
 function isRight(t,q){if(q.x)return clean(t)===clean(q.s);var v=parse(t);return v!==null&&Math.abs(v-q.a)<1e-6;}
 function cx(q){var t=String(q.q||"").replace(/<[^>]+>/g," ")+" "+(q.s||String(q.a)),ns=t.match(/\d+(\.\d+)?/g)||[],sc=ns.length*0.5;ns.forEach(function(x){sc+=x.replace(".","").length+(x.indexOf(".")>-1?2:0);});try{sc+=(t.match(/\p{Extended_Pictographic}/gu)||[]).length*0.4;}catch(e){}return sc+((t.match(/[−-]/g)||[]).length+(t.match(/\//g)||[]).length)*1.5;}
+function choices(q,i){if(q.x||q.s||typeof q.a!=="number"||!isFinite(q.a))return null;var a=q.a,dp=(String(a).split(".")[1]||"").length,f=Math.pow(10,dp),r=rng(seed*31+i*7+1),c=[];
+  function rd(v){return Math.round(v*f)/f;}
+  var cand=dp?[a+1/f,a-1/f,a*10,a/10,a+1,a-1,a+2/f]:[a+1,a-1,a+10,a-10,a+2,a-2,a*2,Math.round(a/2),a+100];
+  cand=cand.map(rd).filter(function(v){return v!==a&&(a<0||v>=0)&&isFinite(v);});
+  for(var k=cand.length-1;k>0;k--){var j=Math.floor(r()*(k+1)),t=cand[k];cand[k]=cand[j];cand[j]=t;}
+  cand.forEach(function(v){if(c.length<3&&c.indexOf(v)<0)c.push(v);});if(c.length<3)return null;
+  c.push(a);for(var m=c.length-1;m>0;m--){var n=Math.floor(r()*(m+1)),u=c[m];c[m]=c[n];c[n]=u;}
+  return c.map(function(v){return v<0?M+Math.abs(v):String(v);});}
 function R(a,b){return a+Math.floor(Math.random()*(b-a+1));}
 function make(tp,lv){
   if(lv==="mixed")lv=["easy","medium","hard"][R(0,2)];
-  if(lv==="medium")return tp.t.f();
+  window.FNS_MATH_LV=lv;
+  if(lv==="medium"){var zq=tp.t.f();window.FNS_MATH_LV="medium";return zq;}
   var c=[];for(var i=0;i<6;i++){var z=tp.t.f();c.push([cx(z),Math.random(),z]);}
   c.sort(function(a,b){return a[0]-b[0]||a[1]-b[1];});
+  window.FNS_MATH_LV="medium";
   return lv==="easy"?c[R(0,1)][2]:c[R(4,5)][2];
 }
 function build(){
@@ -86,7 +96,7 @@ function bindOpts(){
   $("qprint").onclick=function(){if(!keep)newSeed();keep=true;qs=build();printSheet();};
   $("qlink").onclick=copyLink;
 }
-function linkURL(){return location.origin+location.pathname+"#t="+selKeys().join(",")+"&n="+opt.n+"&l="+opt.l+"&m="+opt.m+"&tm="+opt.tm+"&s="+seed;}
+function linkURL(){return location.origin+location.pathname+"#t="+selKeys().join(",")+"&n="+opt.n+"&l="+opt.l+"&m="+opt.m+"&tm="+opt.tm+(opt.mc?"&mc=1":"")+"&s="+seed;}
 function copyLink(){if(!keep){newSeed();keep=true;}var u=linkURL(),done=function(){var b=$("qlink"),o=b.textContent;b.textContent="Link copied";setTimeout(function(){b.textContent=o;},1800);};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){window.prompt("Copy this link:",u);});}else window.prompt("Copy this link:",u);}
 function readHash(){
@@ -96,7 +106,7 @@ function readHash(){
   p.t.split(",").forEach(function(k){var a=k.split("."),g=+a[0],i=+a[1];if(G[g]&&G[g][i])chosen[key(g,i)]=true;});
   var ks=selKeys();if(!ks.length)return false;grade=topic(ks[0]).g;
   if([10,15,20,30,40].indexOf(+p.n)>-1)opt.n=+p.n;if(LVN[p.l])opt.l=p.l;if(p.m==="quiz"||p.m==="test")opt.m=p.m;if([0,10,20,30,45].indexOf(+p.tm)>-1)opt.tm=+p.tm;
-  seed=+p.s||0;if(!seed)newSeed();keep=true;return true;
+  opt.mc=p.mc==="1"?1:0;seed=+p.s||0;if(!seed)newSeed();keep=true;return true;
 }
 
 /* ----- taking the quiz or test ----- */
@@ -117,6 +127,7 @@ function start(){
     inp.oninput=function(){ans[i].v=this.value;progress();};
     inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();if(opt.m==="quiz")checkOne(i);else{var nx=$("rq"+(i+1));if(nx)nx.querySelector("input").focus();}}};
     row.appendChild(inp);
+    var ch=opt.mc?choices(q,i):null;if(ch){inp.style.display="none";row.className="rrow mcrow";ch.forEach(function(t){var cb=document.createElement("button");cb.type="button";cb.className="mcb";cb.textContent=t;cb.onclick=function(){if(ans[i].checked)return;[].forEach.call(row.querySelectorAll(".mcb"),function(x){x.setAttribute("aria-pressed","false");});cb.setAttribute("aria-pressed","true");inp.value=t;ans[i].v=t;progress();};row.appendChild(cb);});}
     if(opt.m==="quiz"){var b=document.createElement("button");b.type="button";b.className="rchk";b.textContent="Check";b.onclick=function(){checkOne(i);};row.appendChild(b);}
     c.appendChild(row);var fb=document.createElement("div");fb.className="rfb";c.appendChild(fb);box.appendChild(c);
   });
@@ -131,7 +142,7 @@ function checkOne(i){
   var q=qs[i],a=ans[i],c=$("rq"+i),fb=c.querySelector(".rfb");
   if(parse(a.v)===null&&!q.x){fb.className="rfb warn";fb.textContent="Type an answer first.";return;}
   if(a.checked)return;a.checked=true;a.ok=isRight(a.v,q);
-  c.classList.add(a.ok?"ok":"no");c.querySelector("input").disabled=true;var b=c.querySelector(".rchk");if(b)b.disabled=true;
+  c.classList.add(a.ok?"ok":"no");c.querySelector("input").disabled=true;[].forEach.call(c.querySelectorAll(".mcb"),function(x){x.disabled=true;});var b=c.querySelector(".rchk");if(b)b.disabled=true;
   fb.className="rfb "+(a.ok?"good":"bad");fb.innerHTML=(a.ok?"<b>Correct!</b> ":"<b>Not quite.</b> The answer is <b>"+esc(ansText(q))+"</b>. ")+(q.h?"<span>"+esc(q.h)+"</span>":"");
 }
 function finish(timeUp){
