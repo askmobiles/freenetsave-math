@@ -1,5 +1,14 @@
 /* freenetsave math practice — short "how to do it" lessons. Key is "grade|topic" or just "topic". */
 window.FNS_LESSONS={
+"11|Simplifying rational expressions":["Factor the top and the bottom fully.", "Write the restrictions: every x that makes the bottom 0.", "Cancel matching factors, then put in the x-value."],
+"11|Max or min by completing the square":["Factor a out of the x² and x terms.", "Add and subtract (half the x coefficient)² inside.", "Write a(x − h)² + k. k is the max (a < 0) or min (a > 0)."],
+"11|Domain and range":["Parabola: range y ≥ k (opens up) or y ≤ k (opens down).", "Square root √(x − h): domain x ≥ h.", "Reciprocal 1/(x − h): x cannot be h."],
+"11|Sine law":["a/sin A = b/sin B: side over sine of the angle across from it.", "Side: b = a × sin B ÷ sin A.", "Round at the end; calculator in degrees."],
+"11|Cosine law":["Side: c² = a² + b² − 2ab cos C, then square root.", "Angle: cos C = (a² + b² − c²) ÷ (2ab), then cos⁻¹.", "C must be the angle between a and b."],
+"11|Ambiguous case":["Find the height h = b × sin A.", "a < h: none. h < a < b: two. a ≥ b: one.", "The second triangle uses B₂ = 180° − B₁."],
+"11|Sinusoidal models":["Maximum = middle line + amplitude.", "Minimum = middle line − amplitude.", "Period = 2π ÷ k (or 360° ÷ k)."],
+"11|Exponential functions":["The horizontal asymptote is y = k.", "For the y-intercept, put x = 0.", "b to a negative power is a fraction: 2⁻³ = 1/8."],
+"11|Annuities":["i = yearly rate ÷ payments per year; n = years × payments per year.", "FV = R[(1 + i)ⁿ − 1] ÷ i.", "PV = R[1 − (1 + i)⁻ⁿ] ÷ i. Round to the cent at the end."],
 "12|Variance and standard deviation":["Find the mean, then each deviation x − mean.", "Square the deviations and add them.", "Divide by n for the variance; the standard deviation is its square root."],
 "12|Interquartile range":["Sort the data and find the median.", "Q1 is the median of the lower half, Q3 of the upper half (leave the middle value out).", "IQR = Q3 − Q1."],
 "12|Addition rule":["P(A or B) = P(A) + P(B) − P(A and B).", "Subtract the overlap so it is not counted twice.", "If A and B cannot happen together, just add."],

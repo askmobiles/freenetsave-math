@@ -895,6 +895,84 @@ TT(A,"Residuals and predictions","Use a line of best fit",function(){
 });
 })();
 
+(function(){
+/* Functions (MCR3U) harder topics, added 12 Dec 2026 */
+var A="Functions (MCR3U)";
+function fixm(t){return t.replace(/(^|[\s(=:,·\/])-(\d)/g,"$1"+M+"$2");}
+function TT(c,t,d,f){T(c,t,d,function(){var q=f();q.h=fixm(q.h);q.q=fixm(q.q);return q;});}
+function r1(v){return Math.round(v*10)/10;}
+function r2(v){return Math.round(v*100)/100;}
+function rad(d){return d*Math.PI/180;}
+function tl(k){return k?" "+pm(k):"";}
+function sq(h){return h===0?"x²":"(x "+pm(-h)+")²";}
+TT(A,"Simplifying rational expressions","Factor, cancel, then state restrictions",function(){
+  var a,b,c,k;do{a=nz(-6,6);b=nz(-6,6);c=nz(-6,6);k=R(-5,8);}while(a===b||a===c||b===c||k===-a||k===-b||k===-c);
+  /* (x+a)(x+b) / ((x+a)(x+c)) = (x+b)/(x+c) */
+  var num=poly([[1,"x²"],[a+b,"x"],[a*b,""]]),den=poly([[1,"x²"],[a+c,"x"],[a*c,""]]),s=fr(k+b,k+c);
+  return Q("("+num+") ÷ ("+den+")"+sm("Simplify, then find its value at x = "+k+". Give a fraction if needed."),(k+b)/(k+c),
+   "Top: (x "+pm(a)+")(x "+pm(b)+"). Bottom: (x "+pm(a)+")(x "+pm(c)+"). Cancel (x "+pm(a)+") to get (x "+pm(b)+")/(x "+pm(c)+"), with x ≠ "+n(-a)+" and x ≠ "+n(-c)+". At x = "+k+": "+n(k+b)+"/"+n(k+c)+" = "+s+".",s,true);
+});
+TT(A,"Max or min by completing the square","Write y = a(x − h)² + k",function(){
+  var a=pick([1,-1,2,-2,3,-3]),h=nz(-6,6),k=R(-15,15),b=-2*a*h,c=a*h*h+k,mx=a<0;
+  return Q("y = "+poly([[a,"x²"],[b,"x"],[c,""]])+sm("What is the "+(mx?"maximum":"minimum")+" value of y?"),k,
+   "Complete the square: y = "+(a===1?"":a===-1?M:a)+"(x² "+pm(-2*h)+"x) "+pm(c)+" = "+(a===1?"":a===-1?M:a)+sq(h)+" "+pm(k)+". The vertex is ("+n(h)+", "+n(k)+"). a "+(mx?"< 0, so it opens down: maximum":"> 0, so it opens up: minimum")+" y = "+n(k)+".");
+});
+TT(A,"Domain and range","The x-values and y-values a function can have",function(){
+  var t=R(0,2);
+  if(t===0){var a=pick([1,-1,2,-3]),h=R(-5,5),k=R(-9,9);return Q("y = "+(a===1?"":a===-1?M:a)+sq(h)+tl(k)+sm("The range is y "+(a>0?"≥":"≤")+" ?"),k,"The vertex is ("+n(h)+", "+n(k)+") and the parabola opens "+(a>0?"up":"down")+", so the range is y "+(a>0?"≥":"≤")+" "+n(k)+".");}
+  if(t===1){var h2=nz(-6,6),k2=R(-5,5);return Q("y = √(x "+pm(-h2)+")"+tl(k2)+sm("The domain is x ≥ ?"),h2,"The number under the root cannot be negative: x "+pm(-h2)+" ≥ 0, so x ≥ "+n(h2)+".");}
+  var h3=nz(-6,6),k3=R(-5,5);return Q("y = 1/(x "+pm(-h3)+")"+tl(k3)+sm("Which x-value is NOT in the domain?"),h3,"You cannot divide by 0: x "+pm(-h3)+" = 0 when x = "+n(h3)+". The domain is all real numbers except "+n(h3)+".");
+});
+var LA=[[30,45],[30,60],[40,65],[35,80],[50,60],[25,100],[45,70],[55,75],[20,110],[60,70]];
+TT(A,"Sine law","a/sin A = b/sin B",function(){
+  var p=pick(LA),Aa=p[0],Bb=p[1],a=R(5,30),b=r1(a*Math.sin(rad(Bb))/Math.sin(rad(Aa)));
+  return Q("In △ABC, ∠A = "+Aa+"°, ∠B = "+Bb+"° and a = "+a+" cm."+sm("Find b, rounded to 1 decimal place."),b,
+   "b/sin B = a/sin A, so b = "+a+" × sin "+Bb+"° ÷ sin "+Aa+"° = "+a+" × "+Math.sin(rad(Bb)).toFixed(4)+" ÷ "+Math.sin(rad(Aa)).toFixed(4)+" ≈ "+b+" cm.");
+});
+TT(A,"Cosine law","c² = a² + b² − 2ab cos C",function(){
+  var a=R(4,25),b=R(4,25),C=pick([35,40,50,60,70,75,80,100,110,120,130]),t=R(0,1);
+  if(t===0){var c=r1(Math.sqrt(a*a+b*b-2*a*b*Math.cos(rad(C))));
+    return Q("In △ABC, a = "+a+", b = "+b+" and ∠C = "+C+"°."+sm("Find c, rounded to 1 decimal place."),c,
+     "c² = "+a+"² + "+b+"² − 2("+a+")("+b+")cos "+C+"° = "+r2(a*a+b*b-2*a*b*Math.cos(rad(C)))+". c ≈ "+c+".");}
+  var cc=Math.sqrt(a*a+b*b-2*a*b*Math.cos(rad(C))),c2=Math.round(cc),ang=Math.round(Math.acos((a*a+b*b-c2*c2)/(2*a*b))*180/Math.PI);
+  if(c2<1||Math.abs(a-b)>=c2||a+b<=c2)return Q("In △ABC, a = 3, b = 4 and c = 5."+sm("Find ∠C to the nearest degree."),90,"cos C = (9 + 16 − 25) ÷ 24 = 0, so ∠C = 90°.");
+  return Q("In △ABC, a = "+a+", b = "+b+" and c = "+c2+"."+sm("Find ∠C to the nearest degree."),ang,
+   "cos C = (a² + b² − c²) ÷ (2ab) = ("+(a*a)+" + "+(b*b)+" − "+(c2*c2)+") ÷ "+(2*a*b)+" = "+((a*a+b*b-c2*c2)/(2*a*b)).toFixed(4)+". ∠C ≈ "+ang+"°.");
+});
+TT(A,"Ambiguous case","How many triangles fit?",function(){
+  var Aa=pick([25,30,35,40,45,50,55,60]),b=R(10,30),h=b*Math.sin(rad(Aa)),t=R(0,2),a,ans;
+  if(t===0){a=Math.max(1,Math.floor(h*0.8));if(a>=h)a=Math.floor(h)-1;if(a<1){a=1;}ans=a<h?0:1;}
+  else if(t===1){a=Math.ceil(h+0.6);if(a>=b){a=b+R(1,5);ans=1;}else ans=2;}
+  else{a=b+R(1,6);ans=1;}
+  return Q("In △ABC, ∠A = "+Aa+"°, a = "+a+" and b = "+b+"."+sm("How many different triangles are possible? (0, 1 or 2)"),ans,
+   "Height h = b sin A = "+b+" × sin "+Aa+"° ≈ "+h.toFixed(2)+". "+(a<h?"a < h, so side a is too short: no triangle.":a>=b?"a ≥ b, so only one triangle.":"h < a < b, so a can swing to two places: two triangles."));
+});
+TT(A,"Sinusoidal models","Height = a sin(k(t − d)) + c",function(){
+  var amp=R(3,30),mid=amp+R(1,20),per=pick([4,6,8,10,12,20,24,30,60]),t=R(0,2),k="2π/"+per;
+  var eq="h(t) = "+amp+" sin("+k+" t) + "+mid;
+  if(t===0)return Q(eq+" gives the height in metres after t seconds."+sm("What is the maximum height?"),mid+amp,"The maximum is the middle line plus the amplitude: "+mid+" + "+amp+" = "+(mid+amp)+" m.");
+  if(t===1)return Q(eq+" gives the height in metres after t seconds."+sm("What is the minimum height?"),mid-amp,"The minimum is the middle line minus the amplitude: "+mid+" − "+amp+" = "+(mid-amp)+" m.");
+  return Q(eq+sm("How many seconds is one full cycle (the period)?"),per,"Period = 2π ÷ k = 2π ÷ ("+k+") = "+per+" s.");
+});
+TT(A,"Exponential functions","y = a·bˣ⁻ʰ + k",function(){
+  var a=pick([1,2,3,-1,-2,4]),b=pick([2,3,4,5,10]),h=nz(-3,3),k=R(-8,8),t=R(0,1);
+  var eq="y = "+(a===1?"":a===-1?M:a)+(a===1||a===-1?"":"·")+b+"^(x "+pm(-h)+")"+tl(k);
+  if(t===0)return Q(eq+sm("What is the equation of the horizontal asymptote? y = ?"),k,"bˣ never reaches 0, so the graph gets close to y = k = "+n(k)+" but never touches it.");
+  if(h>2)h=2;var y0=a*Math.pow(b,-h)+k,s=fr(Math.round((a*Math.pow(b,Math.max(0,-h))+k*Math.pow(b,Math.max(0,h)))),Math.pow(b,Math.max(0,h)));
+  return Q("y = "+(a===1?"":a===-1?M:a)+(a===1||a===-1?"":"·")+b+"^(x "+pm(-h)+")"+tl(k)+sm("What is the y-intercept? Give a fraction if needed."),y0,
+   "Put x = 0: y = "+a+" × "+b+"^("+n(-h)+") "+pm(k)+" = "+s+".",s,true);
+});
+TT(A,"Annuities","Regular deposits that earn interest",function(){
+  var Rr=pick([50,100,150,200,250,500,1000]),rate=pick([2,3,4,5,6,8]),m=pick([1,12,4]),yrs=R(2,15),i=rate/100/m,nn=m*yrs,t=R(0,1),per=m===1?"year":m===12?"month":"quarter";
+  if(t===0){var fv=r2(Rr*(Math.pow(1+i,nn)-1)/i);
+    return Q("$"+Rr+" is deposited at the end of every "+per+" for "+yrs+" years at "+rate+"% a year, compounded "+(m===1?"annually":m===12?"monthly":"quarterly")+"."+sm("What is the future value, to the nearest cent? (no $ sign)"),fv,
+     "FV = R[(1 + i)ⁿ − 1] ÷ i with R = "+Rr+", i = "+rate+"% ÷ "+m+" = "+i.toFixed(6)+", n = "+nn+". FV ≈ $"+fv.toFixed(2)+".");}
+  var pv=r2(Rr*(1-Math.pow(1+i,-nn))/i);
+  return Q("How much must be in an account now to pay out $"+Rr+" at the end of every "+per+" for "+yrs+" years, at "+rate+"% a year compounded "+(m===1?"annually":m===12?"monthly":"quarterly")+"?"+sm("Give the present value to the nearest cent. (no $ sign)"),pv,
+   "PV = R[1 − (1 + i)⁻ⁿ] ÷ i with R = "+Rr+", i = "+i.toFixed(6)+", n = "+nn+". PV ≈ $"+pv.toFixed(2)+".");
+});
+})();
+
 (function(){var O=["Number sense","Fractions & decimals","Percentages","Ratios, rates & proportions","Exponents & roots","Algebraic expressions","Equations & inequalities","Patterns & linear relationships","Geometry & angles","Measurement","Data & probability","Financial literacy"],O4=["Number sense","Adding & subtracting","Multiplying & dividing","Fractions & decimals","Patterns & equations","Geometry & angles","Measurement","Data & probability","Financial literacy"],O10=["Exponents & roots","Algebraic expressions","Equations & inequalities","Patterns & linear relationships","Quadratics","Geometry & angles","Trigonometry","Measurement","Data & probability","Financial literacy"];function S(g,o){G[g]=G[g].map(function(t,i){return [t,i];}).sort(function(a,b){return (o.indexOf(a[0].c)-o.indexOf(b[0].c))||(a[1]-b[1]);}).map(function(z){return z[0];});}[5,6,7,8,9].forEach(function(g){S(g,O);});S(1,O4);S(2,O4);S(3,O4);S(12,["Advanced Functions (MHF4U)","Functions","Series & logs","Trigonometry","Calculus","Vectors & matrices","Counting & chance","Challenge problems"]);S(4,O4);S(10,O10);S(11,["Exponents & logs","Algebraic expressions","Functions","Transformations","Sequences","Trigonometry","Financial literacy","Challenge problems"]);})();
 return {G:G,n:n,pick:pick,R:R};
 })();
