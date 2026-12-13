@@ -1063,6 +1063,22 @@ W(3,5,ADD(100,600,999,false),ADD(150,799,999,true));
 W(3,6,SUB(200,999,100,false),SUB(300,999,101,true));
 W(4,4,ADD(1000,6000,9999,false),ADD(1500,7999,9999,true));
 W(4,5,SUB(2000,9999,1000,false),SUB(3000,9999,1001,true));
+/* division */
+function DIVF(bs,qlo,qhi,txt){return function(){var b=pick(bs),q=R0(qlo,qhi);return Q(com(b*q)+" "+D+" "+b,q,txt?txt(b,q):(b+" "+X+" "+q+" = "+com(b*q)+", so "+com(b*q)+" "+D+" "+b+" = "+q+"."));};}
+W(3,12,DIVF([2,5,10],1,5),DIVF([6,7,8,9],6,10));
+W(4,15,DIVF([2,5,10],2,10),DIVF([7,8,9,11,12],6,12));
+W(4,11,function(){var b=pick([2,3,4]),t=R0(1,Math.floor(9/b)),o=R0(1,Math.floor(9/b));var q=t*10+o;return Q((b*q)+" "+D+" "+b,q,"Divide the tens, then the ones: "+(b*t*10)+" "+D+" "+b+" = "+(t*10)+" and "+(b*o)+" "+D+" "+b+" = "+o+". Answer "+q+".");},
+ function(){var b=R0(6,9),q=R0(101,Math.floor(999/b));return Q((b*q)+" "+D+" "+b,q,"Long division: divide the hundreds, then the tens, then the ones. "+b+" "+X+" "+q+" = "+(b*q)+", so the answer is "+q+".");});
+W(4,12,function(){var b=pick([2,5,10]),q=R0(2,8),r=R0(1,b-1);return Q((b*q+r)+" "+D+" "+b+sm("What is the remainder?"),r,b+" "+X+" "+q+" = "+(b*q)+". "+(b*q+r)+" "+M+" "+(b*q)+" = "+r+" left over.");},
+ function(){var b=R0(6,9),q=R0(12,60),r=R0(1,b-1);return Q((b*q+r)+" "+D+" "+b+sm("What is the remainder?"),r,b+" "+X+" "+q+" = "+(b*q)+". "+(b*q+r)+" "+M+" "+(b*q)+" = "+r+" left over.");});
+W(5,1,function(){var b=pick([2,3,4,5]),q=R0(21,99);return Q(com(b*q)+" "+D+" "+b,q,b+" "+X+" "+q+" = "+com(b*q)+".");},
+ function(){var b=R0(6,9),q;do{q=R0(1,9)*100+R0(1,9);}while(b*q<1000);return Q(com(b*q)+" "+D+" "+b,q,"Divide one place at a time. Watch for the 0 in the tens place: "+b+" "+X+" "+com(q)+" = "+com(b*q)+".");});
+W(3,16,function(){var k=pick([2,5,10]),e=R0(2,5),w=pick(["cookies","pencils","marbles","stickers","apples"]);return Q((k*e)+" "+w+" are shared equally among "+k+" children."+sm("How many does each child get?"),e,(k*e)+" "+D+" "+k+" = "+e+".");},
+ function(){var k=R0(6,9),e=R0(6,10),w=pick(["cookies","pencils","marbles","stickers","apples"]);return Q((k*e)+" "+w+" are shared equally among "+k+" children."+sm("How many does each child get?"),e,(k*e)+" "+D+" "+k+" = "+e+".");});
+W(3,13,function(){var a=pick([2,5,10]),b=R0(1,5);return Q(a+" "+X+" ? = "+(a*b),b,(a*b)+" "+D+" "+a+" = "+b+".");},
+ function(){var a=R0(6,9),b=R0(6,10);return Q(a+" "+X+" ? = "+(a*b),b,(a*b)+" "+D+" "+a+" = "+b+".");});
+W(4,16,function(){var a=pick([2,5,10]),b=R0(2,10);return Q(a+" "+X+" ? = "+(a*b),b,"Divide to find it: "+(a*b)+" "+D+" "+a+" = "+b+".");},
+ function(){var a=R0(7,12),b=R0(7,12);return Q("? "+X+" "+a+" = "+(a*b),b,"Divide to find it: "+(a*b)+" "+D+" "+a+" = "+b+".");});
 WF(9,2);WF(9,3);
 })();
 
