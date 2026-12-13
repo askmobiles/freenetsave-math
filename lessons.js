@@ -1,5 +1,17 @@
 /* freenetsave math practice — short "how to do it" lessons. Key is "grade|topic" or just "topic". */
 window.FNS_LESSONS={
+"12|Quotient rule":["Name the top g and the bottom h, and find g′ and h′.", "f′ = (g′h − gh′) / h². Low d-high minus high d-low, over low squared.", "Simplify the top, then put in the x-value."],
+"12|Derivatives of logarithms":["d/dx ln x = 1/x.", "For ln(u), the derivative is u′/u: the bracket's derivative over the bracket.", "A number in front stays in front. ln(bx) still gives 1/x."],
+"12|Points of inflection":["Find f″(x) and set it equal to 0.", "Check that f″ changes sign there: then it is a point of inflection.", "For a cubic ax³ + bx² + cx + d, it is at x = −b/(3a)."],
+"12|Increasing and decreasing":["Find f′(x) and factor it. Its zeros are the critical numbers.", "Test a value in each gap: f′ > 0 means increasing, f′ < 0 means decreasing.", "+ then − is a local max. − then + is a local min."],
+"12|Optimization":["Write a formula for the thing to make biggest or smallest.", "Use the condition (perimeter, total, fence) to get one variable.", "Set the derivative to 0, solve, and answer the question asked."],
+"12|Angle between vectors":["a · b = a₁b₁ + a₂b₂ + a₃b₃, and |a| = √(a₁² + a₂² + a₃²).", "cos θ = (a · b) / (|a||b|), then use cos⁻¹.", "If a · b = 0 the angle is 90°."],
+"12|Vector projections":["Find a · b and |b|.", "Scalar projection of a on b = (a · b) / |b|.", "It can be negative when the angle is more than 90°."],
+"12|Cross product":["a × b = (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁).", "Cover a column and cross-multiply the other two. Watch the middle part.", "The answer is perpendicular to both a and b."],
+"12|Area with vectors":["Find a × b.", "Area of the parallelogram = |a × b|.", "The triangle is half of that."],
+"12|Lines in 3D":["x = x₀ + at, y = y₀ + bt, z = z₀ + ct.", "Use the coordinate you know to find t.", "Put t into the other equation."],
+"12|Equations of planes":["The normal (A, B, C) gives Ax + By + Cz + D = 0.", "Put the point into the equation.", "Solve for D."],
+"12|Where a line meets a plane":["Write x, y and z of the line in terms of t.", "Put them into the plane and solve for t.", "Put t back into the line to get the point."],
 "12|Dividing polynomials":["Write the coefficients in order of degree, with 0 for any missing power.", "For x − a, write a on the left. Bring down the first number, multiply by a, add to the next number, and repeat.", "The last number is the remainder. The others are the quotient's coefficients, one degree lower."],
 "12|Remainder theorem":["When P(x) is divided by x − a, the remainder is P(a).", "For x + 2, use a = −2. For 2x − 1, use x = 1/2.", "Put the number into P(x) and work it out carefully, watching the signs."],
 "12|Factor theorem":["x − a is a factor exactly when P(a) = 0.", "Put x = a into the polynomial and set it equal to 0.", "Solve that equation for the unknown, like k."],

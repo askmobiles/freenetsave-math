@@ -706,6 +706,105 @@ T(A,"Trig equations: test level","Double angles, rejected answers and other inte
 });
 })();
 
+(function(){
+/* Calculus and Vectors (MCV4U), added 12 Dec 2026 */
+var A="Calculus and Vectors (MCV4U)";
+function fixm(t){return t.replace(/(^|[\s(=:,·\/])-(\d)/g,"$1"+M+"$2");}
+function TT(c,t,d,f){T(c,t,d,function(){var q=f();q.h=fixm(q.h);q.q=fixm(q.q);return q;});}
+function frs(n,d){return fr(n,d);}
+function vec(v){return "("+v.map(n).join(", ")+")";}
+function sgn(t,first){return t;}
+/* ---------- Derivatives ---------- */
+TT(A,"Quotient rule","Differentiate a fraction of two functions",function(){
+  var a,b,c,d,x0;do{a=nz(-5,5);b=R(-6,6);c=nz(1,4);d=nz(-5,5);x0=R(-3,3);}while(c*x0+d===0||a*d-b*c===0);
+  var num=a*d-b*c,den=(c*x0+d)*(c*x0+d),s=frs(num,den);
+  var f="("+poly([[a,"x"],[b,""]])+") / ("+poly([[c,"x"],[d,""]])+")";
+  return Q("f(x) = "+f+sm("Find f′("+x0+"). Give a fraction if needed."),num/den,
+   "Quotient rule: f′ = (g′h − gh′) / h². Here g = "+poly([[a,"x"],[b,""]])+", h = "+poly([[c,"x"],[d,""]])+". f′(x) = ("+a+"("+poly([[c,"x"],[d,""]])+") − "+c+"("+poly([[a,"x"],[b,""]])+")) / ("+poly([[c,"x"],[d,""]])+")² = "+num+" / ("+poly([[c,"x"],[d,""]])+")². At x = "+x0+": "+num+" / "+den+" = "+s+".",s,true);
+});
+TT(A,"Derivatives of logarithms","d/dx ln x = 1/x",function(){
+  var k=nz(-6,6),b=R(1,5),x0=R(1,6),t=R(0,1);
+  if(t===0){var s=frs(k,x0);return Q("f(x) = "+(k===1?"":k===-1?M:k)+"ln("+(b===1?"":b)+"x)"+sm("Find f′("+x0+"). Give a fraction if needed."),k/x0,
+    "d/dx ln(bx) = 1/x (the b cancels by the chain rule). So f′(x) = "+k+"/x and f′("+x0+") = "+s+".",s,true);}
+  var m=R(2,5),c=R(1,4),xx=R(0,3),den=m*xx+c,s2=frs(m*k,den);
+  return Q("f(x) = "+(k===1?"":k===-1?M:k)+"ln("+poly([[m,"x"],[c,""]])+")"+sm("Find f′("+xx+"). Give a fraction if needed."),m*k/den,
+    "Chain rule: d/dx ln(u) = u′/u. f′(x) = "+k+" × "+m+" / ("+poly([[m,"x"],[c,""]])+"). At x = "+xx+": "+(m*k)+" / "+den+" = "+s2+".",s2,true);
+});
+/* ---------- Curve sketching ---------- */
+TT(A,"Points of inflection","Where the curve changes concavity",function(){
+  var h=nz(-4,4),p=-3*h,q=R(-9,9),r=R(-9,9);
+  return Q("f(x) = "+poly([[1,"x³"],[p,"x²"],[q,"x"],[r,""]])+sm("At what x-value is the point of inflection?"),h,
+   "f′(x) = "+poly([[3,"x²"],[2*p,"x"],[q,""]])+". f″(x) = "+poly([[6,"x"],[2*p,""]])+". Set f″(x) = 0: x = "+h+". f″ changes sign there, so it is a point of inflection.");
+});
+TT(A,"Increasing and decreasing","Use the sign of f′(x)",function(){
+  var a=R(-5,3),b=a+R(1,5),k=pick([1,-1]),t=R(0,2);
+  /* f'(x)=3k(x-a)(x-b) -> f = k(x^3 - 3(a+b)/2 x^2 + 3ab x) ; keep a+b even */
+  if((a+b)%2!==0)b++;
+  var c2=-3*(a+b)/2*k,c1=3*a*b*k;
+  var f=poly([[k,"x³"],[c2,"x²"],[c1,"x"]]);
+  var maxx=k>0?a:b,minx=k>0?b:a;
+  var h="f′(x) = "+poly([[3*k,"x²"],[2*c2,"x"],[c1,""]])+" = "+3*k+"(x "+pm(-a)+")(x "+pm(-b)+"). Critical numbers: x = "+a+" and x = "+b+". "+(k>0?"f′ > 0 outside them and < 0 between, so f decreases between "+a+" and "+b+".":"f′ < 0 outside them and > 0 between, so f increases between "+a+" and "+b+".");
+  if(t===0)return Q("f(x) = "+f+sm("At what x-value is the local maximum?"),maxx,h+" Local maximum at x = "+maxx+".");
+  if(t===1)return Q("f(x) = "+f+sm("At what x-value is the local minimum?"),minx,h+" Local minimum at x = "+minx+".");
+  return Q("f(x) = "+f+sm("f is "+(k>0?"decreasing":"increasing")+" between x = "+a+" and x = ?"),b,h);
+});
+TT(A,"Optimization","Find the biggest or smallest value",function(){
+  var t=R(0,2);
+  if(t===0){var P=4*R(5,30);return Q("A rectangle has a perimeter of "+P+" m."+sm("What is the largest possible area, in m²?"),P*P/16,
+    "Let the sides be x and "+(P/2)+" − x. A = x("+(P/2)+" − x). A′ = "+(P/2)+" − 2x = 0 → x = "+(P/4)+". It is a square: A = "+(P/4)+"² = "+(P*P/16)+" m².");}
+  if(t===1){var S=2*R(5,40);return Q("Two positive numbers add up to "+S+"."+sm("What is the largest possible product?"),S*S/4,
+    "Let the numbers be x and "+S+" − x. P = x("+S+" − x). P′ = "+S+" − 2x = 0 → x = "+(S/2)+". Largest product = "+(S/2)+" × "+(S/2)+" = "+(S*S/4)+".");}
+  var L=2*R(10,60);return Q("A farmer has "+L+" m of fence to make a rectangle against a straight wall (no fence on the wall side)."+sm("What is the largest area, in m²?"),L*L/8,
+    "Let the two sides touching the wall be x. The far side is "+L+" − 2x. A = x("+L+" − 2x). A′ = "+L+" − 4x = 0 → x = "+(L/4)+". A = "+(L/4)+" × "+(L/2)+" = "+(L*L/8)+" m².");
+});
+/* ---------- Vectors ---------- */
+var ANG=[[[1,0,0],[1,1,0],45],[[1,0,0],[0,1,0],90],[[1,1,0],[0,1,1],60],[[1,0,1],[0,1,1],60],[[1,0,0],[-1,1,0],135],[[2,0,0],[1,0,0],0],[[1,1,0],[-1,0,1],120],[[1,2,2],[2,1,-2],90],[[3,0,0],[0,0,-2],90],[[1,-1,0],[-1,1,0],180],[[0,1,1],[0,1,0],45],[[1,1,1],[-1,-1,-1],180]];
+TT(A,"Angle between vectors","cos θ = (a · b) / (|a||b|)",function(){
+  var p=pick(ANG),s=nz(1,3),u=p[0].map(function(x){return x*s;}),v=p[1].slice();if(R(0,1)){var w=u;u=v;v=w;}
+  var dot=u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
+  return Q("a = "+vec(u)+", b = "+vec(v)+sm("What is the angle between a and b, in degrees?"),p[2],
+   "a · b = "+dot+". |a| = √"+(u[0]*u[0]+u[1]*u[1]+u[2]*u[2])+", |b| = √"+(v[0]*v[0]+v[1]*v[1]+v[2]*v[2])+". cos θ = "+dot+" / (|a||b|), which gives θ = "+p[2]+"°.");
+});
+var UNIT=[[3,4,0,5],[1,2,2,3],[2,3,6,7],[0,3,4,5],[4,4,2,6],[6,2,3,7],[2,6,9,11]];
+TT(A,"Vector projections","How much of a points along b",function(){
+  var b=pick(UNIT),bb=[b[0],b[1],b[2]],a=[R(-5,6),R(-5,6),R(-5,6)],dot=a[0]*bb[0]+a[1]*bb[1]+a[2]*bb[2];
+  if(dot===0)a[0]+=1,dot=a[0]*bb[0]+a[1]*bb[1]+a[2]*bb[2];
+  var s=frs(dot,b[3]);
+  return Q("a = "+vec(a)+", b = "+vec(bb)+sm("Find the scalar projection of a onto b. Give a fraction if needed."),dot/b[3],
+   "Scalar projection = (a · b) / |b|. a · b = "+dot+", |b| = √"+(b[3]*b[3])+" = "+b[3]+". So it is "+dot+" / "+b[3]+" = "+s+".",s,true);
+});
+TT(A,"Cross product","a × b is perpendicular to both",function(){
+  var a=[R(-4,4),R(-4,4),R(-4,4)],b=[R(-4,4),R(-4,4),R(-4,4)],c=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],k=R(0,2),L=["x","y","z"][k];
+  return Q("a = "+vec(a)+", b = "+vec(b)+sm("What is the "+L+"-component of a × b?"),c[k],
+   "a × b = (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁) = ("+n(a[1])+"·"+p(b[2])+" − "+p(a[2])+"·"+p(b[1])+", "+n(a[2])+"·"+p(b[0])+" − "+p(a[0])+"·"+p(b[2])+", "+n(a[0])+"·"+p(b[1])+" − "+p(a[1])+"·"+p(b[0])+") = "+vec(c)+".");
+});
+TT(A,"Area with vectors","Area of a parallelogram = |a × b|",function(){
+  var a,b,z;do{a=[R(-6,6),R(-6,6),0];b=[R(-6,6),R(-6,6),0];z=a[0]*b[1]-a[1]*b[0];}while(z===0);
+  var tri=R(0,1),ar=Math.abs(z);
+  if(tri){var s=frs(ar,2);return Q("A triangle has sides along a = "+vec(a)+" and b = "+vec(b)+sm("What is its area? Give a fraction if needed."),ar/2,
+    "a × b = (0, 0, "+z+"), so |a × b| = "+ar+". The triangle is half the parallelogram: "+ar+" / 2 = "+s+".",s,true);}
+  return Q("a = "+vec(a)+", b = "+vec(b)+sm("What is the area of the parallelogram they make?"),ar,"a × b = (0, 0, "+z+"). Area = |a × b| = "+ar+".");
+});
+/* ---------- Lines and planes ---------- */
+TT(A,"Lines in 3D","r = P + t·d",function(){
+  var P=[R(-5,5),R(-5,5),R(-5,5)],d=[nz(-3,3),R(-3,3),R(-3,3)],t=nz(-4,4),X=P[0]+t*d[0],k=R(1,2),Lb=["y","z"][k-1];
+  return Q("Line: (x, y, z) = "+vec(P)+" + t"+vec(d)+sm("When x = "+X+", what is "+Lb+"?"),P[k]+t*d[k],
+   "x = "+P[0]+" + "+p(d[0])+"t = "+X+" gives t = "+t+". Then "+Lb+" = "+P[k]+" + "+p(d[k])+"("+t+") = "+(P[k]+t*d[k])+".");
+});
+TT(A,"Equations of planes","Ax + By + Cz + D = 0",function(){
+  var nn=[nz(-5,5),R(-5,5),nz(-5,5)],P=[R(-4,4),R(-4,4),R(-4,4)],D=-(nn[0]*P[0]+nn[1]*P[1]+nn[2]*P[2]);
+  return Q("A plane has normal n = "+vec(nn)+" and passes through "+vec(P)+"."+sm("In the equation "+poly([[nn[0],"x"],[nn[1],"y"],[nn[2],"z"]])+" + D = 0, what is D?"),D,
+   "Put the point into Ax + By + Cz + D = 0: "+nn[0]+"("+P[0]+") + "+nn[1]+"("+P[1]+") + "+nn[2]+"("+P[2]+") + D = 0 → "+(-D)+" + D = 0 → D = "+D+".");
+});
+TT(A,"Where a line meets a plane","Put the line into the plane's equation",function(){
+  var P=[R(-4,4),R(-4,4),R(-4,4)],d=[R(-3,3),R(-3,3),R(-3,3)],nn=[nz(-3,3),R(-3,3),nz(-3,3)],nd=nn[0]*d[0]+nn[1]*d[1]+nn[2]*d[2];
+  if(nd===0){d[0]+=1;nd=nn[0]*d[0]+nn[1]*d[1]+nn[2]*d[2];if(nd===0)d[2]+=1,nd=nn[0]*d[0]+nn[1]*d[1]+nn[2]*d[2];}
+  var t=nz(-3,3),Xp=[P[0]+t*d[0],P[1]+t*d[1],P[2]+t*d[2]],Dd=-(nn[0]*Xp[0]+nn[1]*Xp[1]+nn[2]*Xp[2]),k=R(0,2),L=["x","y","z"][k];
+  return Q("Line: (x, y, z) = "+vec(P)+" + t"+vec(d)+". Plane: "+poly([[nn[0],"x"],[nn[1],"y"],[nn[2],"z"],[Dd,""]])+" = 0."+sm("What is the "+L+"-coordinate of the point where they meet?"),Xp[k],
+   "Write x = "+P[0]+" + "+p(d[0])+"t, y = "+P[1]+" + "+p(d[1])+"t, z = "+P[2]+" + "+p(d[2])+"t and put them into the plane. Solving gives t = "+t+". The point is "+vec(Xp)+", so "+L+" = "+Xp[k]+".");
+});
+})();
+
 (function(){var O=["Number sense","Fractions & decimals","Percentages","Ratios, rates & proportions","Exponents & roots","Algebraic expressions","Equations & inequalities","Patterns & linear relationships","Geometry & angles","Measurement","Data & probability","Financial literacy"],O4=["Number sense","Adding & subtracting","Multiplying & dividing","Fractions & decimals","Patterns & equations","Geometry & angles","Measurement","Data & probability","Financial literacy"],O10=["Exponents & roots","Algebraic expressions","Equations & inequalities","Patterns & linear relationships","Quadratics","Geometry & angles","Trigonometry","Measurement","Data & probability","Financial literacy"];function S(g,o){G[g]=G[g].map(function(t,i){return [t,i];}).sort(function(a,b){return (o.indexOf(a[0].c)-o.indexOf(b[0].c))||(a[1]-b[1]);}).map(function(z){return z[0];});}[5,6,7,8,9].forEach(function(g){S(g,O);});S(1,O4);S(2,O4);S(3,O4);S(12,["Advanced Functions (MHF4U)","Functions","Series & logs","Trigonometry","Calculus","Vectors & matrices","Counting & chance","Challenge problems"]);S(4,O4);S(10,O10);S(11,["Exponents & logs","Algebraic expressions","Functions","Transformations","Sequences","Trigonometry","Financial literacy","Challenge problems"]);})();
 return {G:G,n:n,pick:pick,R:R};
 })();
