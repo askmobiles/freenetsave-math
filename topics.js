@@ -983,5 +983,42 @@ TT(A,"Annuities","Regular deposits that earn interest",function(){
 })();
 
 (function(){var O=["Number sense","Fractions & decimals","Percentages","Ratios, rates & proportions","Exponents & roots","Algebraic expressions","Equations & inequalities","Patterns & linear relationships","Geometry & angles","Measurement","Data & probability","Financial literacy"],O4=["Number sense","Adding & subtracting","Multiplying & dividing","Fractions & decimals","Patterns & equations","Geometry & angles","Measurement","Data & probability","Financial literacy"],O10=["Exponents & roots","Algebraic expressions","Equations & inequalities","Patterns & linear relationships","Quadratics","Geometry & angles","Trigonometry","Measurement","Data & probability","Financial literacy"];function S(g,o){G[g]=G[g].map(function(t,i){return [t,i];}).sort(function(a,b){return (o.indexOf(a[0].c)-o.indexOf(b[0].c))||(a[1]-b[1]);}).map(function(z){return z[0];});}[5,6,7,8,9].forEach(function(g){S(g,O);});S(1,O4);S(2,O4);S(3,O4);S(12,["Advanced Functions (MHF4U)","Functions","Series & logs","Trigonometry","Calculus","Vectors & matrices","Counting & chance","Challenge problems"]);S(4,O4);S(10,O10);S(11,["Exponents & logs","Algebraic expressions","Functions","Transformations","Sequences","Trigonometry","Financial literacy","Challenge problems"]);})();
+(function(){function W(g,i,ez,hd){var t=G[g]&&G[g][i];if(!t)return;var o=t.f;t.f=function(){var L=LV();if(L==="easy"&&ez)return ez();if(L==="hard"&&hd)return hd();return o();};}
+function TF(z){if(z&&!z.s&&isFinite(z.a)&&Math.abs(z.a-Math.round(z.a))>1e-9){for(var d=2;d<=400;d++){var n=Math.round(z.a*d);if(Math.abs(n/d-z.a)<1e-9){z.s=fr(n,d).replace("-",M);break;}}}return z;}
+function WF(g,i){var t=G[g][i],o=t.f;t.f=function(){return TF(o());};}
+function mix(w,n,d){return w+" "+n+"/"+d;}
+function cp(d){var a;do{a=R(1,d-1);}while(gcd(a,d)>1);return a;}
+/* Grade 6 */
+W(6,6,function(){var d=pick([2,3,4,5,10]),a=R(1,d-1),w=R(2,6);return Q(a+"/"+d+" "+X+" "+w,a*w/d,"Multiply the top by "+w+": "+(a*w)+"/"+d+" = "+fr(a*w,d)+".",fr(a*w,d));},
+ function(){var d1=R(5,12),d2=R(5,12),a=cp(d1),b=cp(d2);return Q(a+"/"+d1+" "+X+" "+b+"/"+d2,a*b/(d1*d2),"Tops: "+(a*b)+". Bottoms: "+(d1*d2)+". Simplified: "+fr(a*b,d1*d2)+".",fr(a*b,d1*d2));});
+W(6,7,function(){var d=pick([2,3,4,5,6]),a=R(1,d-1),w=R(2,5);return Q(a+"/"+d+" "+D+" "+w,a/(d*w),"Dividing by "+w+" is the same as multiplying by 1/"+w+": "+a+"/"+(d*w)+" = "+fr(a,d*w)+".",fr(a,d*w));},
+ function(){var d1=R(5,12),d2=R(5,12),a=cp(d1),b=cp(d2);return Q(a+"/"+d1+" "+D+" "+b+"/"+d2,a*d2/(d1*b),"Flip the second: "+a+"/"+d1+" "+X+" "+d2+"/"+b+" = "+fr(a*d2,d1*b)+".",fr(a*d2,d1*b));});
+W(6,8,function(){var q=R(2,20),b=R(2,5);return Q(dec(b*q/10,1)+" "+D+" "+b,q/10,(b*q)+" "+D+" "+b+" = "+q+", then put the decimal back: "+(q/10)+".");},
+ function(){var q=R(101,999),b=R(3,12);return Q(dec(b*q/100,2)+" "+D+" "+b,q/100,(b*q)+" "+D+" "+b+" = "+q+", then put the decimal back: "+(q/100)+".");});
+W(6,9,function(){var w=R(1,3),de=pick([2,3,4,5]),nu=cp(de),top=w*de+nu;return Q(mix(w,nu,de)+sm("Write it as an improper fraction, like 7/4"),top/de,w+" "+X+" "+de+" + "+nu+" = "+top+". So it is "+top+"/"+de+".",top+"/"+de,true);},
+ function(){var w=R(4,12),de=R(7,15),nu=cp(de),top=w*de+nu;return Q(mix(w,nu,de)+sm("Write it as an improper fraction, like 7/4"),top/de,w+" "+X+" "+de+" + "+nu+" = "+top+". So it is "+top+"/"+de+".",top+"/"+de,true);});
+W(6,10,function(){var a=R(11,99)/10,b=R(11,99)/10;return Q(a+" + "+b,dec(a+b,1),"Line up the decimal points, then add: "+dec(a+b,1)+".");},
+ function(){var a=R(1001,9999)/100,b=R(101,9999)/1000;if(R(0,1))return Q(a+" + "+b,dec(a+b,3),"Line up the decimal points, then add: "+dec(a+b,3)+".");var bg=Math.max(a,b),sl=Math.min(a,b);return Q(bg+" "+M+" "+sl,dec(bg-sl,3),"Line up the decimal points (add zeros if needed), then subtract: "+dec(bg-sl,3)+".");});
+W(6,11,function(){var d=pick([2,4,5,10]),m=R(2,10),N=d*m;return Q("1/"+d+" of "+N,m,"Divide by the bottom: "+N+" "+D+" "+d+" = "+m+".");},
+ function(){var d=pick([6,7,8,9,12,15]),k=cp(d),m=R(4,20),N=d*m;return Q(k+"/"+d+" of "+N,k*m,"Divide by the bottom: "+N+" "+D+" "+d+" = "+m+". Multiply by the top: "+m+" "+X+" "+k+" = "+(k*m)+".");});
+/* Grade 7 */
+W(7,4,function(){var f=pick([[1,2],[1,4],[3,4],[1,10],[3,10],[7,10]]);return Q(f[0]+"/"+f[1]+sm("Write it as a decimal"),f[0]/f[1],"Divide the top by the bottom: "+(f[0]/f[1])+".");},
+ function(){var f=pick([[7,8],[5,16],[3,40],[11,20],[17,25],[9,16],[13,8],[21,40],[7,32]]);return Q(f[0]+"/"+f[1]+sm("Write it as a decimal"),f[0]/f[1],"Divide the top by the bottom: "+f[0]+" "+D+" "+f[1]+" = "+(f[0]/f[1])+".");});
+function addF(sub,ez){return function(){var b,d,a,c;if(ez){b=pick([2,3,4,5]);d=b*pick([2,3]);}else{var P=pick([[6,8],[4,6],[6,9],[8,12],[10,15],[9,12],[6,10],[12,18]]);b=P[0];d=P[1];}
+ do{a=cp(b);c=cp(d);}while(sub&&a*d<=c*b);var L=b*d/gcd(b,d),A=a*L/b,C=c*L/d,n=sub?A-C:A+C,s=fr(n,L);
+ return Q(a+"/"+b+" "+(sub?M:"+")+" "+c+"/"+d+sm("Answer as a fraction in simplest form, like 5/6"),n/L,"Lowest common denominator "+L+": "+A+"/"+L+" "+(sub?M:"+")+" "+C+"/"+L+" = "+n+"/"+L+(s!==n+"/"+L?" = "+s:"")+".",s,true);};}
+W(7,5,addF(false,true),addF(false,false));
+W(7,7,addF(true,true),addF(true,false));
+W(7,6,function(){var f=pick([[1,2],[1,4],[3,4],[1,10],[3,10],[9,10]]);return Q((f[0]/f[1])+sm("Write it as a fraction in simplest form"),f[0]/f[1],"Write it over 10 or 100, then simplify: "+f[0]+"/"+f[1]+".",f[0]+"/"+f[1],true);},
+ function(){var f=pick([[3,8],[5,8],[7,8],[1,16],[3,40],[7,20],[9,25],[11,50],[13,40],[1,125]]);return Q((f[0]/f[1])+sm("Write it as a fraction in simplest form"),f[0]/f[1],"Write it over 10, 100 or 1000, then simplify: "+f[0]+"/"+f[1]+".",f[0]+"/"+f[1],true);});
+/* Grade 9 */
+function NF(k,d){return (k<0?M:"")+Math.abs(k)+"/"+d;}
+W(9,2,function(){var d=pick([3,4,5,6,8]),a=R(1,d-1),b=R(1,d-1),t=-a+b;return Q(NF(-a,d)+" + "+b+"/"+d+sm("Answer as a fraction or a whole number"),t/d,"Same bottom number, so add the tops: "+(-a)+" + "+b+" = "+t+". Answer: "+fr(t,d).replace("-",M)+".");},
+ function(){var P=pick([[4,6],[6,8],[6,9],[8,12],[10,4],[12,9]]),d1=P[0],d2=P[1],a=-cp(d1)-d1*R(0,1),b=-cp(d2);var L=d1*d2/gcd(d1,d2),A=a*L/d1,B=b*L/d2,t=A-B;return Q(NF(a,d1)+" "+M+" ("+NF(b,d2)+")"+sm("Answer as a fraction or a whole number"),t/L,"Subtracting a negative means adding: "+NF(a,d1)+" + "+(-b)+"/"+d2+". Lowest common denominator "+L+": "+NF(A,L)+" + "+(-B)+"/"+L+" = "+NF(t,L)+". Simplified: "+fr(t,L).replace("-",M)+".");});
+W(9,3,function(){var b=pick([2,3,4,5]),a=R(1,b-1),c=1,d=pick([2,3]);return Q(a+"/"+b+" "+X+" "+c+"/"+d+sm("Answer as a fraction"),a/(b*d),"Tops: "+a+". Bottoms: "+(b*d)+". That is "+fr(a,b*d)+".");},
+ function(){var b=R(5,12),d=R(5,12),a=cp(b),c=cp(d),neg=R(0,1)===1,n=(neg?-1:1)*a*c;return Q((neg?M:"")+a+"/"+b+" "+X+" "+c+"/"+d+sm("Answer as a fraction in simplest form"),n/(b*d),"Tops: "+(neg?M:"")+(a*c)+". Bottoms: "+(b*d)+". Simplified: "+fr(n,b*d).replace("-",M)+".");});
+WF(9,2);WF(9,3);
+})();
+
 return {G:G,n:n,pick:pick,R:R};
 })();
