@@ -1050,6 +1050,19 @@ W(5,15,function(){var m=pick([[1,2],[1,3],[1,4],[3,4]]),g=2;return Q("Write "+(m
  function(){var m=coprime(2,12),a=Math.min(m[0],m[1]),b=Math.max(m[0],m[1]),g=R(4,9);return Q("Write "+(a*g)+"/"+(b*g)+" in simplest form",a/b,"Divide top and bottom by "+g+": "+a+"/"+b+".",a+"/"+b,true);});
 W(5,16,function(){var w=1,d=pick([2,3,4]),a=1;return Q(w+" "+a+"/"+d+" = ?/"+d,w*d+a,w+" "+X+" "+d+" = "+(w*d)+", plus "+a+" = "+(w*d+a)+".");},
  function(){var w=R(5,12),d=R(6,12),a=cp(d);return Q(w+" "+a+"/"+d+" = ?/"+d,w*d+a,w+" "+X+" "+d+" = "+(w*d)+", plus "+a+" = "+(w*d+a)+".");});
+/* carrying and borrowing */
+function digs(n){return String(n).split("").reverse().map(Number);}
+function carry(a,b){var x=digs(a),y=digs(b);for(var i=0;i<Math.max(x.length,y.length);i++)if((x[i]||0)+(y[i]||0)>9)return true;return false;}
+function borrow(a,b){var x=digs(a),y=digs(b);for(var i=0;i<y.length;i++)if((x[i]||0)<y[i])return true;return false;}
+function ADD(lo,hi,max,wantC){return function(){var a,b,n=0;do{a=R0(lo,hi);b=R0(lo,Math.min(hi,max-a));n++;}while(b<lo||(carry(a,b)!==wantC&&n<400));return Q(com(a)+" + "+com(b),a+b,(wantC?"Add each column from the right. When a column makes 10 or more, carry 1 to the next column: ":"Add each column from the right, no carrying needed: ")+com(a+b)+".");};}
+function SUB(lo,hi,blo,wantB){return function(){var a,b,n=0;do{a=R0(lo,hi);b=R0(blo,a-1);n++;}while(b<blo||(borrow(a,b)!==wantB&&n<400));return Q(com(a)+" "+M+" "+com(b),a-b,(wantB?"Subtract each column from the right. When the top digit is smaller, borrow 1 from the next column: ":"Subtract each column from the right, no borrowing needed: ")+com(a-b)+". Check: "+com(a-b)+" + "+com(b)+" = "+com(a)+".");};}
+W(1,14,SUB(5,19,1,false),SUB(11,20,2,true));
+W(2,6,ADD(10,60,99,false),ADD(15,85,100,true));
+W(2,7,SUB(20,99,5,false),SUB(30,100,12,true));
+W(3,5,ADD(100,600,999,false),ADD(150,799,999,true));
+W(3,6,SUB(200,999,100,false),SUB(300,999,101,true));
+W(4,4,ADD(1000,6000,9999,false),ADD(1500,7999,9999,true));
+W(4,5,SUB(2000,9999,1000,false),SUB(3000,9999,1001,true));
 WF(9,2);WF(9,3);
 })();
 
