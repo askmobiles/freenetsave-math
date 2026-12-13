@@ -805,6 +805,96 @@ TT(A,"Where a line meets a plane","Put the line into the plane's equation",funct
 });
 })();
 
+(function(){
+/* Data Management (MDM4U), added 12 Dec 2026 */
+var A="Data Management (MDM4U)";
+function fixm(t){return t.replace(/(^|[\s(=:,·\/])-(\d)/g,"$1"+M+"$2");}
+function TT(c,t,d,f){T(c,t,d,function(){var q=f();q.h=fixm(q.h);q.q=fixm(q.q);return q;});}
+function C(n,k){if(k<0||k>n)return 0;var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);}
+function F(n){var r=1;for(var i=2;i<=n;i++)r*=i;return r;}
+function srt(a){return a.slice().sort(function(x,y){return x-y;});}
+/* ---------- One-variable data ---------- */
+TT(A,"Variance and standard deviation","Spread of a set of data",function(){
+  var n,mu,dv,s,i,d;
+  do{n=R(4,6);mu=R(8,40);dv=[];s=0;for(i=0;i<n-1;i++){dv.push(R(-6,6));s+=dv[i];}dv.push(-s);}while(Math.abs(dv[n-1])>7);
+  d=dv.map(function(x){return mu+x;});
+  var ss=dv.reduce(function(a,x){return a+x*x;},0),st=fr(ss,n);
+  return Q("Data: "+d.join(", ")+sm("Find the population variance σ². Give a fraction if needed."),ss/n,
+   "Mean = "+(mu*n)+" ÷ "+n+" = "+mu+". Deviations: "+dv.map(n_).join(", ")+". Squares add to "+ss+". σ² = "+ss+" ÷ "+n+" = "+st+". The standard deviation is σ = √(σ²) ≈ "+Math.sqrt(ss/n).toFixed(2)+".",st,true);
+});
+function n_(v){return n(v);}
+TT(A,"Interquartile range","IQR = Q3 − Q1",function(){
+  var len=pick([7,9,11]),d=[],i;for(i=0;i<len;i++)d.push(R(1,60));d=srt(d);
+  var h=(len-1)/2,lo=d.slice(0,h),hi=d.slice(h+1);
+  function med(a){var m=a.length;return m%2?a[(m-1)/2]:(a[m/2-1]+a[m/2])/2;}
+  var q1=med(lo),q3=med(hi),sh=d.slice();for(i=sh.length-1;i>0;i--){var j=R(0,i),t=sh[i];sh[i]=sh[j];sh[j]=t;}
+  return Q("Data: "+sh.join(", ")+sm("Find the interquartile range."),q3-q1,
+   "Sort: "+d.join(", ")+". Median = "+d[h]+". Lower half "+lo.join(", ")+" → Q1 = "+q1+". Upper half "+hi.join(", ")+" → Q3 = "+q3+". IQR = "+q3+" − "+q1+" = "+(q3-q1)+".");
+});
+/* ---------- Probability ---------- */
+TT(A,"Addition rule","P(A or B) = P(A) + P(B) − P(A and B)",function(){
+  var t=R(0,1);
+  if(t===0){var S=pick([["a heart","a face card",13,12,3],["a red card","a king",26,4,2],["a spade","an ace",13,4,1],["a face card","a red card",12,26,6],["a diamond","a number card (2 to 10)",13,36,9]]);
+    var u=S[2]+S[3]-S[4],s=fr(u,52);
+    return Q("One card is drawn from a standard deck of 52."+sm("What is P("+S[0]+" or "+S[1]+")? Give a fraction."),u/52,
+     "P(A) = "+S[2]+"/52, P(B) = "+S[3]+"/52, P(both) = "+S[4]+"/52. P(A or B) = ("+S[2]+" + "+S[3]+" − "+S[4]+")/52 = "+u+"/52 = "+s+".",s,true);}
+  var N=R(25,40),a=R(8,N-10),b=R(8,N-10),both=R(Math.max(1,a+b-N),Math.min(a,b)-1),u2=a+b-both,s2=fr(u2,N);
+  return Q("In a class of "+N+", "+a+" play soccer, "+b+" play basketball and "+both+" play both."+sm("A student is picked at random. What is P(soccer or basketball)? Give a fraction."),u2/N,
+   "n(S or B) = "+a+" + "+b+" − "+both+" = "+u2+". P = "+u2+"/"+N+" = "+s2+".",s2,true);
+});
+TT(A,"Conditional probability","P(A | B) = P(A and B) / P(B)",function(){
+  var g=pick([["Grade 11","Grade 12","drive","do not drive"],["adults","teens","own a pet","no pet"],["in-person","online","passed","did not pass"]]);
+  var a=R(10,40),b=R(5,40),c=R(10,40),d=R(5,40),t=R(0,1);
+  var tbl=" Table: "+g[0]+": "+a+" "+g[2]+", "+b+" "+g[3]+". "+g[1]+": "+c+" "+g[2]+", "+d+" "+g[3]+".";
+  if(t===0){var s=fr(a,a+c);return Q(tbl+sm("A person from the \""+g[2]+"\" group is picked. What is P("+g[0]+" | "+g[2]+")? Give a fraction."),a/(a+c),
+    "Only look at the "+g[2]+" column: "+a+" + "+c+" = "+(a+c)+". Of these, "+a+" are "+g[0]+". P = "+a+"/"+(a+c)+" = "+s+".",s,true);}
+  var s2=fr(d,c+d);return Q(tbl+sm("A person from "+g[1]+" is picked. What is P("+g[3]+" | "+g[1]+")? Give a fraction."),d/(c+d),
+    "Only look at the "+g[1]+" row: "+c+" + "+d+" = "+(c+d)+". Of these, "+d+" "+g[3]+". P = "+d+"/"+(c+d)+" = "+s2+".",s2,true);
+});
+TT(A,"Arrangements with repeated letters","n! ÷ (a! b! …)",function(){
+  var W=pick(["BANANA","LETTER","APPLE","CANADA","OTTAWA","TORONTO","COFFEE","PEPPER","ALBERTA","SUCCESS","GOOGLE","BOOKKEEPER","MISSISSIPPI","STATISTICS","BALLOON","LITTLE","TOMATO","COOKBOOK"]);
+  var cnt={},i;for(i=0;i<W.length;i++)cnt[W[i]]=(cnt[W[i]]||0)+1;
+  var rep=[],den=1;for(var k in cnt)if(cnt[k]>1){rep.push(k+" ×"+cnt[k]);den*=F(cnt[k]);}
+  var ans=F(W.length)/den;
+  return Q("How many different ways can the letters of "+W+" be arranged?",ans,
+   W.length+" letters. Repeats: "+rep.join(", ")+". Arrangements = "+W.length+"! ÷ ("+rep.map(function(r){return r.split("×")[1]+"!";}).join(" × ")+") = "+F(W.length)+" ÷ "+den+" = "+ans+".");
+});
+/* ---------- Distributions ---------- */
+var PS=[[1,2],[1,3],[1,4],[1,6],[2,3],[3,4],[2,5]];
+TT(A,"Binomial probability","P(X = k) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ",function(){
+  var p=pick(PS),n2=R(3,5),k=R(0,n2),t=R(0,3);
+  if(t===0){var nn=p[1]*R(3,20),m=nn*p[0]/p[1];
+    return Q("X is binomial with n = "+nn+" and p = "+p[0]+"/"+p[1]+"."+sm("What is the expected value E(X)?"),m,"E(X) = np = "+nn+" × "+p[0]+"/"+p[1]+" = "+m+".");}
+  var num=C(n2,k)*Math.pow(p[0],k)*Math.pow(p[1]-p[0],n2-k),den=Math.pow(p[1],n2),s=fr(num,den);
+  return Q("A trial has success probability "+p[0]+"/"+p[1]+". It is repeated "+n2+" times."+sm("What is P(exactly "+k+" successes)? Give a fraction."),num/den,
+   "P = C("+n2+", "+k+") × ("+p[0]+"/"+p[1]+")^"+k+" × ("+(p[1]-p[0])+"/"+p[1]+")^"+(n2-k)+" = "+C(n2,k)+" × "+(Math.pow(p[0],k)*Math.pow(p[1]-p[0],n2-k))+" / "+den+" = "+s+".",s,true);
+});
+TT(A,"Hypergeometric probability","Choosing without putting back",function(){
+  var a=R(3,8),b=R(3,8),r=R(2,Math.min(4,a+b-1)),k=R(Math.max(0,r-b),Math.min(r,a));
+  var it=pick([["red","blue","marbles"],["red","green","pens"],["defective","good","phones"]]);
+  var num=C(a,k)*C(b,r-k),den=C(a+b,r),s=fr(num,den);
+  return Q("A box has "+a+" "+it[0]+" and "+b+" "+it[1]+" "+it[2]+". "+r+" are chosen at random, without putting any back."+sm("What is P(exactly "+k+" "+it[0]+")? Give a fraction."),num/den,
+   "P = C("+a+", "+k+") × C("+b+", "+(r-k)+") / C("+(a+b)+", "+r+") = "+C(a,k)+" × "+C(b,r-k)+" / "+den+" = "+num+"/"+den+" = "+s+".",s,true);
+});
+var EMP=[[-1,1,68],[-2,2,95],[-3,3,99.7],[0,1,34],[0,2,47.5],[0,3,49.85],[-1,2,81.5],[-2,1,81.5],[1,2,13.5],[2,99,2.5],[1,99,16],[-99,1,84],[-99,-1,16],[-99,2,97.5],[-1,99,84],[3,99,0.15]];
+TT(A,"The 68-95-99.7 rule","Percent of a normal distribution",function(){
+  var e=pick(EMP),mu=5*R(8,30),sd=pick([2,3,4,5,8,10,12,15]);
+  function v(z){return mu+z*sd;}
+  var txt=e[0]===-99?"below "+v(e[1]):e[1]===99?"above "+v(e[0]):"between "+v(e[0])+" and "+v(e[1]);
+  return Q("Scores are normally distributed with mean "+mu+" and standard deviation "+sd+"."+sm("About what percent of scores are "+txt+"?"),e[2],
+   "Change to z-scores: z = (x − "+mu+") ÷ "+sd+". "+(e[0]===-99?"Below z = "+e[1]:e[1]===99?"Above z = "+e[0]:"From z = "+e[0]+" to z = "+e[1])+". Use 68% within 1 SD, 95% within 2, 99.7% within 3, and split each in half for one side. Answer: "+e[2]+"%.");
+});
+/* ---------- Two-variable data ---------- */
+TT(A,"Residuals and predictions","Use a line of best fit",function(){
+  var m=pick([0.5,1.5,2,2.5,3,4,-1.5,-2]),x=R(2,20),b=m<0?R(45,80):R(5,40),y=m*x+b,t=R(0,1);
+  var eq="ŷ = "+b+(m<0?" − ":" + ")+Math.abs(m)+"x";
+  if(t===0)return Q("The line of best fit is "+eq+"."+sm("Predict y when x = "+x+"."),y,"ŷ = "+b+(m<0?" − ":" + ")+Math.abs(m)+" × "+x+" = "+y+".");
+  var r=R(-6,6),act=y+r;
+  return Q("The line of best fit is "+eq+". A data point is ("+x+", "+act+")."+sm("What is the residual (actual − predicted)?"),r,
+   "Predicted ŷ = "+b+(m<0?" − ":" + ")+Math.abs(m)+" × "+x+" = "+y+". Residual = "+act+" − "+y+" = "+r+". "+(r>0?"The point is above the line.":r<0?"The point is below the line.":"The point is on the line."));
+});
+})();
+
 (function(){var O=["Number sense","Fractions & decimals","Percentages","Ratios, rates & proportions","Exponents & roots","Algebraic expressions","Equations & inequalities","Patterns & linear relationships","Geometry & angles","Measurement","Data & probability","Financial literacy"],O4=["Number sense","Adding & subtracting","Multiplying & dividing","Fractions & decimals","Patterns & equations","Geometry & angles","Measurement","Data & probability","Financial literacy"],O10=["Exponents & roots","Algebraic expressions","Equations & inequalities","Patterns & linear relationships","Quadratics","Geometry & angles","Trigonometry","Measurement","Data & probability","Financial literacy"];function S(g,o){G[g]=G[g].map(function(t,i){return [t,i];}).sort(function(a,b){return (o.indexOf(a[0].c)-o.indexOf(b[0].c))||(a[1]-b[1]);}).map(function(z){return z[0];});}[5,6,7,8,9].forEach(function(g){S(g,O);});S(1,O4);S(2,O4);S(3,O4);S(12,["Advanced Functions (MHF4U)","Functions","Series & logs","Trigonometry","Calculus","Vectors & matrices","Counting & chance","Challenge problems"]);S(4,O4);S(10,O10);S(11,["Exponents & logs","Algebraic expressions","Functions","Transformations","Sequences","Trigonometry","Financial literacy","Challenge problems"]);})();
 return {G:G,n:n,pick:pick,R:R};
 })();

@@ -1,5 +1,14 @@
 /* freenetsave math practice — short "how to do it" lessons. Key is "grade|topic" or just "topic". */
 window.FNS_LESSONS={
+"12|Variance and standard deviation":["Find the mean, then each deviation x − mean.", "Square the deviations and add them.", "Divide by n for the variance; the standard deviation is its square root."],
+"12|Interquartile range":["Sort the data and find the median.", "Q1 is the median of the lower half, Q3 of the upper half (leave the middle value out).", "IQR = Q3 − Q1."],
+"12|Addition rule":["P(A or B) = P(A) + P(B) − P(A and B).", "Subtract the overlap so it is not counted twice.", "If A and B cannot happen together, just add."],
+"12|Conditional probability":["Find the group you are told about (the 'given').", "Its total is the bottom of the fraction.", "Count how many in that group have the other feature: that is the top."],
+"12|Arrangements with repeated letters":["Count all the letters: n.", "Count how many times each letter repeats.", "Divide n! by the factorial of each repeat count."],
+"12|Binomial probability":["P(X = k) = C(n, k) × pᵏ × (1 − p)ⁿ⁻ᵏ.", "Multiply the numbers on top and the powers of the denominator on the bottom.", "Expected value E(X) = np."],
+"12|Hypergeometric probability":["Ways to choose k from the a successes: C(a, k).", "Times ways to choose the rest from the others: C(b, r − k).", "Divide by all ways to choose r: C(a + b, r)."],
+"12|The 68-95-99.7 rule":["Change each value to z = (x − mean) ÷ SD.", "68% within 1 SD, 95% within 2, 99.7% within 3.", "Split in half for one side: 34%, 13.5%, 2.35%; 50% on each side of the mean."],
+"12|Residuals and predictions":["Put x into the line to get the predicted ŷ.", "Residual = actual y − predicted ŷ.", "Positive residual: the point is above the line."],
 "12|Quotient rule":["Name the top g and the bottom h, and find g′ and h′.", "f′ = (g′h − gh′) / h². Low d-high minus high d-low, over low squared.", "Simplify the top, then put in the x-value."],
 "12|Derivatives of logarithms":["d/dx ln x = 1/x.", "For ln(u), the derivative is u′/u: the bracket's derivative over the bracket.", "A number in front stays in front. ln(bx) still gives 1/x."],
 "12|Points of inflection":["Find f″(x) and set it equal to 0.", "Check that f″ changes sign there: then it is a point of inflection.", "For a cubic ax³ + bx² + cx + d, it is at x = −b/(3a)."],
