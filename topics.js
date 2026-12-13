@@ -1,8 +1,9 @@
 /* freenetsave math practice — question makers for Grades 1 to 12. Runs on the visitor's device. */
 window.FNS_MATH=(function(){
 "use strict";
-function R(a,b){return a+Math.floor(Math.random()*(b-a+1));}
-function pick(a){return a[R(0,a.length-1)];}
+function R0(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function R(a,b){var L=window.FNS_MATH_LV;if((L==="easy"||L==="hard")&&b-a>=4){var m=(b-a)/2;return L==="easy"?R0(a===0?1:a,a+Math.floor(m)):R0(a+Math.ceil(m),b);}return R0(a,b);}
+function pick(a){return a[R0(0,a.length-1)];}
 function nz(a,b){var v;do{v=R(a,b);}while(v===0);return v;}
 var M="−",X="×",D="÷";
 function n(v){return v<0?M+Math.abs(v):String(v);}
@@ -15,7 +16,7 @@ function sm(t){return "<small>"+t+"</small>";}
 function sup(e){return String(e).split("").map(function(c){return c==="-"?"⁻":"⁰¹²³⁴⁵⁶⁷⁸⁹".charAt(+c);}).join("");}
 function com(x){return x.toLocaleString("en-US");}
 function pad2(x){return x<10?"0"+x:String(x);}
-function shuffle(a){for(var i=a.length-1;i>0;i--){var j=R(0,i),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=R0(0,i),t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function term(c,x,first){if(c===0)return "";var s=c<0?(first?M:" "+M+" "):(first?"":" + ");var a=Math.abs(c);return s+(x&&a===1?"":a)+x;}
 function poly(cs){var out="",first=true;cs.forEach(function(t){var s=term(t[0],t[1],first);if(s){out+=s;first=false;}});return out||"0";}
 function pm(b){return b<0?M+" "+(-b):"+ "+b;}
@@ -987,7 +988,7 @@ TT(A,"Annuities","Regular deposits that earn interest",function(){
 function TF(z){if(z&&!z.s&&isFinite(z.a)&&Math.abs(z.a-Math.round(z.a))>1e-9){for(var d=2;d<=400;d++){var n=Math.round(z.a*d);if(Math.abs(n/d-z.a)<1e-9){z.s=fr(n,d).replace("-",M);break;}}}return z;}
 function WF(g,i){var t=G[g][i],o=t.f;t.f=function(){return TF(o());};}
 function mix(w,n,d){return w+" "+n+"/"+d;}
-function cp(d){var a;do{a=R(1,d-1);}while(gcd(a,d)>1);return a;}
+function cp(d){var a;do{a=R0(1,d-1);}while(gcd(a,d)>1);return a;}
 /* Grade 6 */
 W(6,6,function(){var d=pick([2,3,4,5,10]),a=R(1,d-1),w=R(2,6);return Q(a+"/"+d+" "+X+" "+w,a*w/d,"Multiply the top by "+w+": "+(a*w)+"/"+d+" = "+fr(a*w,d)+".",fr(a*w,d));},
  function(){var d1=R(5,12),d2=R(5,12),a=cp(d1),b=cp(d2);return Q(a+"/"+d1+" "+X+" "+b+"/"+d2,a*b/(d1*d2),"Tops: "+(a*b)+". Bottoms: "+(d1*d2)+". Simplified: "+fr(a*b,d1*d2)+".",fr(a*b,d1*d2));});
