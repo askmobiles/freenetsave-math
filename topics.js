@@ -2,7 +2,8 @@
 window.FNS_MATH=(function(){
 "use strict";
 function R0(a,b){return a+Math.floor(Math.random()*(b-a+1));}
-function R(a,b){var L=window.FNS_MATH_LV;if((L==="easy"||L==="hard")&&b-a>=4){var m=(b-a)/2;return L==="easy"?R0(a===0?1:a,a+Math.floor(m)):R0(a+Math.ceil(m),b);}return R0(a,b);}
+function R(a,b){var L=window.FNS_MATH_LV;if((L==="easy"||L==="hard")&&a<0&&b>0&&b-a>=4){if(L==="easy")return R0(1,Math.max(1,Math.ceil(b/2)));return R0(0,1)?R0(a,Math.min(-1,Math.floor(a/2))):R0(Math.max(1,Math.ceil(b/2)),b);}
+if((L==="easy"||L==="hard")&&b-a>=4){var m=(b-a)/2;return L==="easy"?R0(a===0?1:a,a+Math.floor(m)):R0(a+Math.ceil(m),b);}return R0(a,b);}
 function pick(a){return a[R0(0,a.length-1)];}
 function nz(a,b){var v;do{v=R(a,b);}while(v===0);return v;}
 var M="−",X="×",D="÷";
