@@ -70,3 +70,26 @@ function init(){if(L){see();quiz($("#try"),false);match($("#play"));quiz($("#tes
  nav.parentNode.insertBefore(d,nav.nextSibling);})();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+
+/* Scratch pad for lesson pages (16 Dec 2026): a ✏️ button opens a drawing pad at the bottom. Nothing is saved. */
+(function(){try{
+if(document.querySelector(".lpad-btn"))return;
+var st=document.createElement("style");st.textContent=".lpad-btn{position:fixed;right:16px;bottom:16px;z-index:60;border:0;border-radius:999px;background:#1d4ed8;color:#fff;font:inherit;font-weight:800;font-size:15px;padding:12px 18px;box-shadow:0 8px 20px rgba(29,78,216,.35);cursor:pointer}.lpad{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#fff;border-top:2px solid #cbd5e1;box-shadow:0 -10px 30px rgba(23,32,51,.18);border-radius:18px 18px 0 0;display:none}.lpad.open{display:block}.lpad-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid #e2e8f0}.lpad-h b{flex:1;min-width:0;white-space:nowrap}.lpad-h button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 12px;min-height:40px;font:inherit;font-weight:700;color:#172033;cursor:pointer}.lpad-h button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.lpad canvas{display:block;width:100%;height:min(42vh,340px);touch-action:none;cursor:crosshair;background-image:linear-gradient(#eef2f7 1px,transparent 1px);background-size:100% 32px}@media print{.lpad,.lpad-btn{display:none!important}}";
+document.head.appendChild(st);
+var b=document.createElement("button");b.type="button";b.className="lpad-btn";b.textContent="✏️ Scratch pad";
+var p=document.createElement("div");p.className="lpad";p.setAttribute("role","dialog");p.setAttribute("aria-label","Scratch pad");
+p.innerHTML='<div class="lpad-h"><b>✏️ Scratch pad</b><button type="button" data-t="pen" class="on">Pen</button><button type="button" data-t="erase">Eraser</button><button type="button" data-t="clear">Clear</button><button type="button" data-t="close" aria-label="Close">✕</button></div><canvas></canvas>';
+document.body.appendChild(b);document.body.appendChild(p);
+var cv=p.querySelector("canvas"),cx=cv.getContext("2d"),mode="pen",drawing=false,last=null,img=null;
+function fit(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;var keep=null;if(cv.width){keep=document.createElement("canvas");keep.width=cv.width;keep.height=cv.height;keep.getContext("2d").drawImage(cv,0,0);}cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cx.setTransform(1,0,0,1,0,0);if(keep)cx.drawImage(keep,0,0);cx.setTransform(d,0,0,d,0,0);cx.lineCap="round";cx.lineJoin="round";}
+function pt(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+cv.addEventListener("pointerdown",function(e){drawing=true;last=pt(e);try{cv.setPointerCapture(e.pointerId);}catch(x){}e.preventDefault();});
+cv.addEventListener("pointermove",function(e){if(!drawing)return;var q=pt(e);cx.globalCompositeOperation=mode==="erase"?"destination-out":"source-over";cx.strokeStyle="#172033";cx.lineWidth=mode==="erase"?22:(e.pressure&&e.pointerType==="pen"?1.5+e.pressure*3:2.6);cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(q[0],q[1]);cx.stroke();last=q;e.preventDefault();});
+["pointerup","pointercancel","pointerleave"].forEach(function(n){cv.addEventListener(n,function(){drawing=false;});});
+p.querySelector(".lpad-h").addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;var k=t.getAttribute("data-t");
+ if(k==="close"){p.classList.remove("open");b.style.display="";return;}
+ if(k==="clear"){var r=cv.getBoundingClientRect();cx.clearRect(0,0,r.width,r.height);return;}
+ mode=k;[].forEach.call(p.querySelectorAll("[data-t=pen],[data-t=erase]"),function(x){x.classList.toggle("on",x===t);});});
+b.addEventListener("click",function(){p.classList.add("open");b.style.display="none";fit();});
+window.addEventListener("resize",function(){if(p.classList.contains("open"))fit();});
+}catch(e){}})();
