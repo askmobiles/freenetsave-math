@@ -1,0 +1,8 @@
+---
+import { allPages, buildPage } from '../lib/page';
+export function getStaticPaths() {
+  return allPages().map((p) => ({ params: { slug: p.slug }, props: { dir: p.dir } }));
+}
+const html = buildPage(Astro.props.dir);
+---
+<Fragment set:html={html} />
