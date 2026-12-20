@@ -19,7 +19,7 @@ export function allPages() {
   });
 }
 
-const WORLD_SCRIPT = '<script src="/world.js?v=2" defer></script>\n';
+const WORLD_SCRIPT = '<script src="/world.js?v=3" defer></script>\n';
 
 function addWorld(dir: string, head: string, main: string, tail: string) {
   const m = dir.match(/^grade-(\d+)(\/|$)/);
