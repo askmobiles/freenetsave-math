@@ -335,3 +335,16 @@ body.inside .hero{display:none}
 @media (min-width:1241px){html body .fh.fh.fh .fh-menu .fh-lang,html body .hd.hd.hd .sn-lang{margin:0 0 0 4px!important;padding:0!important;display:block!important}html body .fh.fh.fh .fns-lang,html body .hd.hd.hd .fns-lang{margin:0!important}html body .fh.fh.fh .fh-cta a,html body .hd.hd.hd .sn-cta a{margin:0 0 0 6px!important}}
 
 .qmk{display:inline-block;margin-top:16px;font-weight:800;color:#c2410c;text-decoration:none;border-bottom:2px solid #fdba74}.qmk:hover{color:#9a3412}
+
+/* fns-fx v1: smooth page changes and a soft feel when you tap */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:fnsOut .16s ease both}
+::view-transition-new(root){animation:fnsIn .24s ease both}
+@keyframes fnsOut{to{opacity:0}}
+@keyframes fnsIn{from{opacity:0;transform:translateY(6px)}}
+a,button,summary,select,input[type=button],input[type=submit]{transition:transform .14s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease}
+button:not(:disabled):active,summary:active,input[type=button]:active,input[type=submit]:active,.btn:active,.ul a:active,.cats button:active,.tgrid button:active,.hd nav a:active{transform:scale(.97)}
+@media (hover:hover){.ul a:hover,.cats button:hover,.tgrid button:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,33,61,.09)}}
+details>*:not(summary){animation:fnsDrop .22s ease both}
+@keyframes fnsDrop{from{opacity:0;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),details>*:not(summary){animation:none!important}a,button,summary{transition:none!important}button:active,.btn:active,.ul a:active{transform:none!important}}

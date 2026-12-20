@@ -44,3 +44,14 @@
 @media (min-width:1000px){.ls section{padding:24px 28px}.qz .qq{font-size:32px}.mt{gap:12px 28px}}
 @media (max-width:820px){.ul{grid-template-columns:1fr}}
 .vt{display:block;max-width:100%;overflow-x:auto}
+
+/* fns-calm-hero v1: calm title panel with the fox on list and lesson pages */
+.ls .lshero{position:relative;background:linear-gradient(120deg,#eef4ff,#f7faff 60%,#e9f1ff);border:1px solid #e3e8f1;border-radius:20px;padding:22px 26px;margin:4px 0 16px;overflow:hidden}
+.ls .lshero h1{margin:0 0 6px;color:#14213d}
+.ls .lshero .lede{margin:0;color:#475569;max-width:680px}
+.ls .lshero.hasfox{padding-right:210px;min-height:150px}
+.ls .lshero .fx-fox{position:absolute;right:22px;bottom:-4px;width:165px;height:auto;pointer-events:none;user-select:none}
+.ls .lshero.small.hasfox{padding-right:150px;min-height:0}
+.ls .lshero.small .fx-fox{width:110px;right:16px}
+@media (max-width:640px){.ls .lshero{padding:16px 16px;border-radius:16px}.ls .lshero .lede{font-size:16px}.ls .lshero h1{font-size:26px}.ls .lshero.hasfox{padding-right:104px;min-height:0}.ls .lshero .fx-fox{width:92px;right:6px}.ls .lshero.small.hasfox{padding-right:16px}.ls .lshero.small .fx-fox{display:none}}
+@media print{.ls .lshero{background:none;border:0;padding:0}.ls .lshero .fx-fox{display:none}}

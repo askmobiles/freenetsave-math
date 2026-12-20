@@ -61,3 +61,13 @@ function start(){if(lesson){R.classList.add("fns-lessonpage");back();}sync();
  try{new MutationObserver(sync).observe(d.body,{attributes:true,attributeFilter:["class"]});}catch(e){setInterval(sync,500);}}
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",start);else start();
 }catch(e){}})();
+
+/* fns-calm-hero v1: puts the page title in a calm panel with the fox */
+(function(){try{var d=document;function go(){var m=d.querySelector("main.ls");if(!m||m.querySelector(".lshero"))return;var h=m.querySelector(":scope>h1");if(!h)return;
+var hx=d.createElement("div");hx.className="lshero";m.insertBefore(hx,h);hx.appendChild(h);var n=hx.nextElementSibling;if(n&&n.classList.contains("lede"))hx.appendChild(n);
+var small=!!m.querySelector(".ls-steps");if(small)hx.classList.add("small");
+var p=location.pathname,f="fox-reading";if(/math\./.test(location.hostname)||/^\/(grade-|lessons|eqao)/.test(p)&&!/learn\./.test(location.hostname))f="fox-calculator";
+else if(/^\/science/.test(p))f="fox-thinking";else if(/^\/french/.test(p))f="fox-bonjour";else if(/^\/(geography|history|my-province)/.test(p))f="fox-trip";
+var i=d.createElement("img");i.className="fx-fox";i.alt="";i.width=165;i.height=165;i.decoding="async";i.setAttribute("aria-hidden","true");
+i.src="https://tools.freenetsave.com/assets/img/fox/s/"+f+".webp";i.onerror=function(){i.remove();hx.classList.remove("hasfox");};hx.appendChild(i);hx.classList.add("hasfox");}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",go);else go();}catch(e){}})();
