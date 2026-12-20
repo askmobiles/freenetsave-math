@@ -54,3 +54,9 @@ main.ls .unit{margin:0}
 .mp-panel a{border:1.5px solid #fed7aa;background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:15px;color:#172033;text-decoration:none}
 .mp-panel a:hover{border-color:#c2410c;color:#c2410c}
 @media print{.mp-panel,.ls-steps .mp-btn,.fh-srch{display:none!important}}
+.gpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 14px;padding:2px 0 4px}
+.gpick>span{flex:none;font-weight:700;color:#5b6b85;font-size:14px;margin-right:2px}
+.gpick a{flex:none;min-width:36px;box-sizing:border-box;text-align:center;padding:6px 9px;border-radius:999px;border:1.5px solid #dde5f2;background:#fff;color:#172033;font-weight:700;font-size:14px;text-decoration:none}
+.gpick a:hover{border-color:#2563eb;color:#1d4ed8}
+.gpick a.on{background:#2563eb;border-color:#2563eb;color:#fff}
+@media print{.gpick{display:none!important}}

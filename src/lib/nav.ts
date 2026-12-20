@@ -68,9 +68,16 @@ function crumb(parts: string[]) {
   return `<p class="crumb">${parts.join(' › ')}</p>`;
 }
 
+// row of grade buttons under the path, to jump to another grade (20 Dec 2026)
+function gradeRow(g: number) {
+  let h = '<nav class="gpick" aria-label="Change grade"><span>Grade</span>';
+  for (let k = 1; k <= 12; k++) h += k === g ? `<a class="on" href="/grade-${k}/" aria-current="page">${k}</a>` : `<a href="/grade-${k}/">${k}</a>`;
+  return h + '</nav>';
+}
+
 export function applyNav(dir: string, head: string, mainHtml: string, tail: string) {
   // the shared look for the new navigation
-  head = head + '<link rel="stylesheet" href="/nav.css?v=1">\n';
+  head = head + '<link rel="stylesheet" href="/nav.css?v=2">\n';
   // the practice app moved from "/" to "/practice/"
   mainHtml = mainHtml.replace(/href="\/#(g\d+|topics)"/g, 'href="/practice/#$1"');
   tail = tail.replace(/lesson\.js\?v=5/g, 'lesson.js?v=6');
@@ -85,7 +92,7 @@ export function applyNav(dir: string, head: string, mainHtml: string, tail: stri
 
   if (!m[2]) {
     // grade page: path + unit cards + "all of this grade" row
-    mainHtml = mainHtml.replace(/<p class="crumb">[\s\S]*?<\/p>/, crumb([math, `Grade ${g}`]));
+    mainHtml = mainHtml.replace(/<p class="crumb">[\s\S]*?<\/p>/, crumb([math, `Grade ${g}`]) + gradeRow(g));
     let replaced = false;
     mainHtml = mainHtml.replace(/<ol class="ul">([\s\S]*?)<\/ol>/g, (whole, inner) => {
       const lis = [...inner.matchAll(UNIT_LI)];
@@ -102,11 +109,11 @@ export function applyNav(dir: string, head: string, mainHtml: string, tail: stri
       if (at > 0) mainHtml = mainHtml.slice(0, at + 5) + row + mainHtml.slice(at + 5);
     }
   } else if (unit && !m[3]) {
-    mainHtml = mainHtml.replace(/<p class="crumb">[\s\S]*?<\/p>/, crumb([math, gl, esc(unit.name)]));
+    mainHtml = mainHtml.replace(/<p class="crumb">[\s\S]*?<\/p>/, crumb([math, gl, esc(unit.name)]) + gradeRow(g));
   } else if (unit && m[3]) {
     const h1 = (mainHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1];
     if (h1) {
-      mainHtml = mainHtml.replace(/<p class="crumb">[\s\S]*?<\/p>/, crumb([math, gl, `<a href="/grade-${g}/${unit.slug}/">${esc(unit.name)}</a>`, esc(strip(h1))]));
+      mainHtml = mainHtml.replace(/<p class="crumb">[\s\S]*?<\/p>/, crumb([math, gl, `<a href="/grade-${g}/${unit.slug}/">${esc(unit.name)}</a>`, esc(strip(h1))]) + gradeRow(g));
     }
   }
   return { head, main: mainHtml, tail };
