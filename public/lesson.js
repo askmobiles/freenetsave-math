@@ -64,10 +64,13 @@ function unit(){var o=load();document.querySelectorAll(".ul a[data-id]").forEach
 function init(){if(L){see();quiz($("#try"),false);match($("#play"));quiz($("#test"),true);challenge($("#challenge"));var id=L.unit+"/"+L.slug,r=load()[id]||{};if(r.test>=8){var nb=$("#nextbox");if(nb)nb.hidden=false;}mark("learn",true);}else unit();}
 
 (function(){if(!L||!L.topic)return;var nav=document.querySelector(".ls-steps");if(!nav)return;
- var st=document.createElement("style");st.textContent=".mbar2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px}.mbar2>span{font-weight:700;color:var(--muted,#5b6b85);font-size:14px;margin-right:4px}.mbar2 a{border:1.5px solid #dde5f2;background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:15px;color:#172033;text-decoration:none}.mbar2 a:hover{border-color:#2563eb;color:#2563eb}.mbar2 a.on{background:#2563eb;border-color:#2563eb;color:#fff}@media print{.mbar2{display:none}}";document.head.appendChild(st);
- var base="/#t="+L.g+"/"+encodeURIComponent(L.topic)+"&m=";var d=document.createElement("div");d.className="mbar2";d.setAttribute("aria-label","Choose how you want to work");
- d.innerHTML="<span>Choose how you want to work:</span>"+[["#learn","📖 Learn",1],[base+"practice","✏️ Practice"],[base+"adaptive","📈 Adaptive"],[base+"challenge","⏱️ Fun challenge"],[base+"sheet","🖨️ Worksheet"]].map(function(x){return '<a href="'+x[0]+'"'+(x[2]?' class="on"':'')+'>'+x[1]+"</a>";}).join("");
- nav.parentNode.insertBefore(d,nav.nextSibling);})();
+ /* one row of steps: practice ways sit behind one "More practice" button (20 Dec 2026) */
+ var base="/practice/#t="+L.g+"/"+encodeURIComponent(L.topic)+"&m=";
+ var btn=document.createElement("button");btn.type="button";btn.className="mp-btn";btn.setAttribute("aria-expanded","false");btn.textContent="More practice \u25BE";
+ var p=document.createElement("div");p.className="mp-panel";p.hidden=true;p.id="mp-panel";btn.setAttribute("aria-controls","mp-panel");
+ p.innerHTML="<span>More ways to practise this:</span>"+[["practice","\u270F\uFE0F Quick practice"],["adaptive","\uD83D\uDCC8 Adaptive"],["challenge","\u23F1\uFE0F Fun challenge"],["sheet","\uD83D\uDDA8\uFE0F Worksheet"]].map(function(x){return '<a href="'+base+x[0]+'">'+x[1]+"</a>";}).join("");
+ btn.onclick=function(){p.hidden=!p.hidden;btn.setAttribute("aria-expanded",String(!p.hidden));btn.textContent=(p.hidden?"More practice \u25BE":"More practice \u25B4");};
+ nav.appendChild(btn);nav.parentNode.insertBefore(p,nav.nextSibling);})();
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 

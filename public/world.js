@@ -17,6 +17,9 @@ function guessCountry(){
   return"CA";
 }
 function guessProv(){var p=CAZ[tz]||"";if(p==="ON"&&/^fr/.test(lang))p="QC";return p}
+/* grade boxes on the home page: show "Year 5" etc. for the visitor's country (Canada and the USA keep the age) */
+(function(){var c=ls("fnsCountry")||guessCountry(),x=C.filter(function(k){return k[0]===c;})[0];if(!x||x[2]==="Grade")return;
+ document.querySelectorAll("[data-gl]").forEach(function(e){var g=+e.getAttribute("data-gl");if(g)e.textContent=x[2]+" "+(g+x[3])+" in "+(x[0]==="UK"?"the UK":x[1]);});})();
 document.querySelectorAll(".fns-world").forEach(function(p){
   var g=+p.getAttribute("data-grade");if(!g)return;
   var w=document.createElement("label");w.style.cssText="display:inline-flex;align-items:center;gap:6px;margin-left:6px;font-weight:600;color:#14213d";

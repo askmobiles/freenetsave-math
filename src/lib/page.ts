@@ -7,6 +7,7 @@ import header from '../partials/header.html?raw';
 import footer from '../partials/footer.html?raw';
 import langScript from '../partials/lang-script.html?raw';
 import { sameLevelText, shortTitleBit, worldLine } from './world';
+import { applyNav } from './nav';
 
 const heads = import.meta.glob('../content/pages/**/head.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const mains = import.meta.glob('../content/pages/**/main.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -19,7 +20,7 @@ export function allPages() {
   });
 }
 
-const WORLD_SCRIPT = '<script src="/world.js?v=3" defer></script>\n';
+const WORLD_SCRIPT = '<script src="/world.js?v=4" defer></script>\n';
 
 function addWorld(dir: string, head: string, main: string, tail: string) {
   const m = dir.match(/^grade-(\d+)(\/|$)/);
@@ -46,6 +47,7 @@ export function buildPage(dir: string) {
   let main = mains[b + 'main.html'];
   let tail = tails[b + 'tail.html'];
   ({ head, main, tail } = addWorld(dir, head, main, tail));
+  ({ head, main, tail } = applyNav(dir, head, main, tail));
   tail = tail.replace('<!--FNS_LANG-->', langScript);
   return top + head + '</head>\n<body>\n' + header + main + footer + tail;
 }

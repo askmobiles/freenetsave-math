@@ -45,7 +45,7 @@ function render(){
   $("subjects").style.display=(!q&&view==="subject")?"":"none";
   $("pickLab").textContent=q?"Topics that match":(view==="grade"?"Pick a grade":"Pick a subject");
   var gv=!q&&view==="grade";$("cats").className="cats"+(gv?" big":"");$("catH").parentNode.parentNode.style.display=gv?"":"none";
-  var hr=$("hero");if(gv){hr.style.backgroundImage="url(banners/"+(grade>=6?"older":"younger")+".jpg?v=4)";hr.classList.add("pic");}else{hr.style.backgroundImage="";hr.classList.remove("pic");}
+  var hr=$("hero");if(gv){hr.style.backgroundImage="url(/banners/"+(grade>=6?"older":"younger")+".jpg?v=4)";hr.classList.add("pic");}else{hr.style.backgroundImage="";hr.classList.remove("pic");}
   $("heroH").innerHTML=gv?'<span class="gp">Grade '+grade+'</span> Math':"Free math practice, Grades 1 to 12";
   $("heroP").textContent=gv?"Learn, practice and master Grade "+grade+" math. Free, no sign-up, nothing saved.":"Learn how, practice, race the clock, or print a worksheet. No sign-up, nothing saved.";
   $("tLab").textContent=q?"":"Pick a topic";
@@ -293,7 +293,7 @@ sb.onclick=function(){if(!cur||locked||ch.on)return;results[idx]=false;missed.pu
 $("lback").onclick=toTopics;$("lmore").onclick=examples;$("lprac").onclick=function(){startPractice();};$("lsheet").onclick=function(){openSheet();};
 $("nextT").onclick=function(){launchOne(sel.list,sel.pos+1);};
 
-var DEEPH="";try{DEEPH=decodeURIComponent(location.hash||"");}catch(e){}
+var DEEPH="";try{DEEPH=decodeURIComponent(location.hash||"");}catch(e){}var DEEPR=location.hash||"";
 /* ----- "Choose how you want to work" bar on every screen ----- */
 var MB=[["learn","📖 Learn"],["practice","✏️ Practice"],["adaptive","📈 Adaptive"],["challenge","⏱️ Fun challenge"],["sheet","🖨️ Worksheet"]];
 (function(){var st=document.createElement("style");st.textContent=".mbar{display:none;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px}body.inside .mbar{display:flex}.mbar>span{font-weight:700;color:var(--muted);font-size:14px;margin-right:4px}.mbar button{border:1.5px solid var(--line,#dde5f2);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:15px;color:var(--navy,#172033);cursor:pointer}.mbar button:hover{border-color:var(--brand,#2563eb)}.mbar button[aria-pressed=true]{background:var(--brand,#2563eb);border-color:var(--brand,#2563eb);color:#fff}@media print{.mbar{display:none!important}}";document.head.appendChild(st);
@@ -306,6 +306,9 @@ function mbarSync(name){var b=$("mbar");if(!b)return;var cur=name==="learn"?"lea
 setup();setMode("practice");
 var m=location.hash.match(/^#g(\d+)$/);if(m&&G[+m[1]])grade=+m[1];if(location.hash==="#topics")view="subject";
 render();
+/* deep links from grade pages (20 Dec 2026): #c=<grade>/<group>&m=<mode> = all topics of one unit; #m=<mode> alone = open with that way picked */
+(function(){var m=DEEPR.match(/^#c=(\d+)\/([^&]+)(?:&m=(\w+))?$/);if(m&&G[+m[1]]){var g=+m[1],c="";try{c=decodeURIComponent(m[2]);}catch(e){}var its=G[g].filter(function(t){return t.c===c;}).map(function(t){return {g:g,t:t};});if(its.length){grade=g;render();if(m[3]&&MD[m[3]])setMode(m[3]);launchMix(its,"Grade "+g+" \u00b7 "+c);return;}}
+ var mm=DEEPR.match(/^#m=(\w+)$/);if(mm&&MD[mm[1]])setMode(mm[1]);})();
 /* deep link from lesson pages: #t=<grade>/<topic>&m=<mode> */
 (function(){var m=DEEPH.match(/^#t=(\d+)\/([^&]+)(?:&m=(\w+))?$/);if(!m||!G[+m[1]])return;var g=+m[1],list=G[g].map(function(t){return {g:g,t:t};}),k=-1;
  list.forEach(function(it,i){if(it.t.t===m[2])k=i;});if(k<0)return;grade=g;render();if(m[3]&&MD[m[3]])setMode(m[3]);launchOne(list,k);})();

@@ -1,0 +1,56 @@
+/* freenetsave math: simple navigation (20 Dec 2026). Home grade grid, unit cards on grade pages, one step row on lessons. */
+.fh-srch{position:relative;margin:4px 0 22px}
+.fh-srch input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:13px 16px;border:2px solid #dde5f2;border-radius:14px;background:#fff;color:#172033}
+.fh-srch input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.fh-res{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:#fff;border:1px solid #dde5f2;border-radius:14px;box-shadow:0 14px 30px rgba(23,32,51,.14);max-height:60vh;overflow:auto;padding:6px}
+.fh-res a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:#172033}
+.fh-res a:hover,.fh-res a:focus{background:#eef3fb;outline:none}
+.fh-res a span{display:block;font-size:13px;color:#5b6b85}
+.fh-res p{margin:8px 12px;color:#5b6b85}
+main.ls h2.fh-h,.fh-h{font-size:22px;margin:28px 0 10px;color:#172033}
+.fh-grades{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:0 0 8px}
+@media(max-width:760px){.fh-grades{grid-template-columns:repeat(3,1fr);gap:10px}}
+.fh-grades a{display:block;background:#fff;border:1.5px solid #dde5f2;border-radius:16px;padding:14px 8px 12px;text-align:center;text-decoration:none;color:#172033;transition:border-color .15s,transform .15s}
+.fh-grades a:hover,.fh-grades a:focus-visible{border-color:#2563eb;transform:translateY(-2px)}
+.fh-grades b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.fh-grades span{display:block;font-size:13.5px;color:#5b6b85;margin-top:2px}
+.fh-grades em{display:block;font-style:normal;font-size:12.5px;color:#1d4ed8;font-weight:700;min-height:16px}
+.fh-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:760px){.fh-quick{grid-template-columns:repeat(2,1fr)}}
+.fh-quick a{display:block;background:#fff;border:1.5px solid #dde5f2;border-radius:14px;padding:14px;text-decoration:none;color:#172033}
+.fh-quick a:hover,.fh-quick a:focus-visible{border-color:#2563eb}
+.fh-quick b{display:block;font-size:16.5px}
+.fh-quick span{display:block;font-size:14px;color:#5b6b85;margin-top:2px}
+.fh-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fh-chips a{padding:8px 14px;border-radius:999px;background:#eef3fb;color:#1d4ed8;text-decoration:none;font-weight:650}
+.fh-chips a:hover{background:#dbe7fb}
+.fh-more{margin:22px 0 0;color:#5b6b85}
+/* grade pages: unit cards */
+main.ls ol.units,ol.units{padding-left:0;margin-left:0}
+.units{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 18px;padding:0;list-style:none}
+@media(max-width:760px){.units{grid-template-columns:1fr}}
+main.ls .unit{margin:0}
+.unit{background:#fff;border:1.5px solid #dde5f2;border-radius:16px;padding:15px 16px 14px}
+.unit h3{margin:0 0 3px;font-size:18.5px;line-height:1.3}
+.unit h3 a{color:#172033;text-decoration:none}
+.unit h3 a:hover{color:#1d4ed8}
+.unit h3 i{font-style:normal;color:#5b6b85;font-weight:700;margin-right:4px}
+.unit p{margin:0 0 11px;color:#5b6b85;font-size:14.5px;line-height:1.45}
+.unit .ub{display:flex;flex-wrap:wrap;gap:8px}
+.unit .ub a{padding:8px 13px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none}
+.unit .ub a.u1{background:#2563eb;color:#fff}
+.unit .ub a.u1:hover{background:#1d4ed8}
+.unit .ub a.u2{background:#eef3fb;color:#1d4ed8}
+.unit .ub a.u2:hover{background:#dbe7fb}
+.gall{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px;padding:12px 14px;background:#fff;border:1.5px solid #dde5f2;border-radius:14px}
+.gall b{margin-right:4px}
+.gall a{padding:7px 13px;border-radius:999px;background:#eef3fb;color:#1d4ed8;text-decoration:none;font-weight:700;font-size:15px}
+/* lesson pages: one row of steps + More practice */
+.ls-steps .mp-btn{flex:none;font:inherit;font-weight:700;font-size:14.5px;border-radius:999px;padding:7px 13px;border:1.5px solid #fed7aa;background:#fff7ed;color:#c2410c;cursor:pointer;margin-left:auto}
+.ls-steps .mp-btn:hover{border-color:#c2410c}
+.mp-panel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;padding:10px 12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:14px}
+.mp-panel[hidden]{display:none}
+.mp-panel>span{font-weight:700;color:#9a3412;font-size:14px;margin-right:4px}
+.mp-panel a{border:1.5px solid #fed7aa;background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:15px;color:#172033;text-decoration:none}
+.mp-panel a:hover{border-color:#c2410c;color:#c2410c}
+@media print{.mp-panel,.ls-steps .mp-btn,.fh-srch{display:none!important}}
