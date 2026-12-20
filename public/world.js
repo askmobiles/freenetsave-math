@@ -1,4 +1,4 @@
-/* freenetsave: shows the matching school year for the visitor's country. Nothing is sent anywhere; the choice stays on this device. */
+/* freenetsave: shows the matching school year for the visitor's country. The province box only shows for Canada. Nothing is sent anywhere; the choice stays on this device. */
 (function(){
 var C=[["CA","Canada","Grade",0],["US","USA","Grade",0],["UK","UK","Year",1],["AU","Australia","Year",0],["IN","India","Class",0],["NZ","New Zealand","Year",1]];
 function get(){try{return localStorage.getItem("fnsCountry")||""}catch(e){return""}}
@@ -10,7 +10,8 @@ document.querySelectorAll(".fns-world").forEach(function(p){
   var s=document.createElement("select");s.setAttribute("aria-label","My country");s.style.cssText="font:inherit;font-size:14px;padding:2px 6px;border:1px solid #cbd5e1;border-radius:8px;background:#fff";
   C.forEach(function(c){var o=document.createElement("option");o.value=c[0];o.textContent=c[1];s.appendChild(o)});
   var out=document.createElement("span");out.style.cssText="color:#1d4ed8;font-weight:700";
-  function show(){var c=C.filter(function(x){return x[0]===s.value})[0];out.textContent=c[2]==="Grade"?"":"= "+c[2]+" "+(g+c[3])+" in "+(c[0]==="UK"?"the UK":c[1]);}
+  var box=null,ps=document.getElementById("mprov")||document.getElementById("provsel");if(ps){box=ps.closest("main > *");if(box&&box!==p)box.parentNode.insertBefore(p,box);}
+  function show(){var c=C.filter(function(x){return x[0]===s.value})[0];out.textContent=c[2]==="Grade"?"":"= "+c[2]+" "+(g+c[3])+" in "+(c[0]==="UK"?"the UK":c[1]);if(box)box.style.display=c[0]==="CA"?"":"none";}
   s.value=get()||guess();show();
   s.onchange=function(){set(s.value);show()};
   w.appendChild(document.createTextNode("My country:"));w.appendChild(s);w.appendChild(out);
