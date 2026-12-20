@@ -77,7 +77,7 @@ function gradeRow(g: number) {
 
 export function applyNav(dir: string, head: string, mainHtml: string, tail: string) {
   // the shared look for the new navigation
-  head = head + '<link rel="stylesheet" href="/nav.css?v=2">\n';
+  head = head + '<link rel="stylesheet" href="/nav.css?v=3">\n';
   // the practice app moved from "/" to "/practice/"
   mainHtml = mainHtml.replace(/href="\/#(g\d+|topics)"/g, 'href="/practice/#$1"');
   tail = tail.replace(/lesson\.js\?v=5/g, 'lesson.js?v=6');
