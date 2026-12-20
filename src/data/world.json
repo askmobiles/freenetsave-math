@@ -1,0 +1,11 @@
+{
+  "note": "School year names around the world for each Canadian/US grade. shift = number added to the grade.",
+  "countries": [
+    { "code": "CA", "name": "Canada", "word": "Grade", "shift": 0 },
+    { "code": "US", "name": "USA", "word": "Grade", "shift": 0 },
+    { "code": "UK", "name": "UK", "word": "Year", "shift": 1 },
+    { "code": "AU", "name": "Australia", "word": "Year", "shift": 0 },
+    { "code": "IN", "name": "India", "word": "Class", "shift": 0 },
+    { "code": "NZ", "name": "New Zealand", "word": "Year", "shift": 1 }
+  ]
+}
